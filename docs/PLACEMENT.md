@@ -26,6 +26,7 @@ for each drawn plot in the graph:
     area, rarea: strips at most 4 pt wide between neighbouring positions (at most 200 per interval)
     (line squares and area strips: past 20,000 per plot, neighbours merge into equal groups, one box each)
     rcap, rspike, rcapsym: one box 3 pt wide per range
+    mlabel() text: one box per label, estimated from its text, size, gap and clock position
     other plot types (spike, dropline, and the rest): none
 for each xline()/yline(): a box 2 pt wide around the line
 for each text already added in plot region 1: a box as wide as its widest line and nlines * size * 1.3 tall,
@@ -110,5 +111,5 @@ leadcost(seg) = 2    * h^2 * (other label boxes B[j], j != i, the segment touche
 ```
 overlap flag = resid > 0.35 * w * h   (counted in the "crowded" note)
 far labels: drawn centred on their box with a leader line; others: at the adjacent anchor
-the placed boxes are added to O, so later ptlabel calls avoid them
+the placed boxes are added to O, so later ptlabel calls on other points avoid them
 ```

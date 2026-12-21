@@ -364,4 +364,7 @@ line, ticks, labels, title and the grid belonging to that axis are then left out
 - Paired-coordinate plots drawn `horizontal` (for example `cluster dendrogram,
   horizontal`) keep the serset unswapped and set `.bar_drop_to.setting` to `y`; the
   two coordinate pairs are swapped when drawing.
-
+- `gpolish` also reads four members that the tables above do not list: a bar plot's
+  `.bar_size` (bar width), `.style.label.textgap.gmval` (the gap between a marker and its
+  `mlabel()` text), `.objkey` on plots and legend keys (which key belongs to which plot),
+  and `.style.aspect_ratio.val` on the graph.

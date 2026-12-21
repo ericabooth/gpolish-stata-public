@@ -2,6 +2,7 @@
 *! Walks the graph object (not the syntax), writes a JSON spec + serset CSVs,
 *! then runs gr2mpl_render.py (embedded Python if it has matplotlib, else a shell
 *! call). Writes a PNG, PDF, SVG or JPG image. Needs matplotlib 3.6 or later.
+*! Eric A. Booth, Sr Researcher, Texas 2036, eric.a.booth@gmail.com
 *! Families: twoway, graph bar/hbar/dot/box, graph matrix, by(), combine.
 program gr2mpl, rclass
     version 16

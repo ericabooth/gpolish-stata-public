@@ -11,7 +11,7 @@
 | Piece | What it does | Output |
 |---|---|---|
 | `scheme(pypolish)` | Static defaults: white background, left-aligned titles, light horizontal grid, horizontal axis labels, a restrained palette. | Stata graph |
-| `gpolish` | Reads the drawn graph and adds direct labels, callouts, point labels and brackets. A layout step places them clear of markers, lines, bars, shaded areas, range plots, `xline()` and `yline()` reference lines, marker labels drawn by `mlabel()` (their size is estimated from the text), labels added earlier and the edges of the plot. Bracket and brace labels are the exception: `gpolish bracket` and `gpolish brace` set their labels at a fixed position (beside the spine, or beyond the brace tip) and do not check them against the data. | Stata graph |
+| `gpolish` | Reads the drawn graph and adds direct labels, callouts, point labels and brackets. A layout step places them clear of markers, lines, bars, shaded areas, range plots, `xline()` and `yline()` reference lines, marker labels drawn by `mlabel()` (their size is estimated from the text), labels added earlier and the edges of the plot. It does not avoid text drawn with `text()`, or spike and dropline plots. Bracket and brace labels are also an exception: `gpolish bracket` and `gpolish brace` set their labels at a fixed position (beside the spine, or beyond the brace tip) and do not check them against the data. | Stata graph |
 | `gr2mpl` | Redraws the graph held in memory with matplotlib, including every `gpolish` edit. Handles `graph bar`, box, dot, `graph matrix`, `by()` and combined graphs too. | PNG, PDF, SVG or JPG image |
 
 `gpolish` needs only Stata. `gr2mpl` needs Python with matplotlib 3.6 or later and numpy.
@@ -134,7 +134,7 @@ Run from the repository root.
 | Script | What it checks |
 |---|---|
 | `tests/gpolish_battery.do` | Assertions on counts, positions, repel spacing, colours, log axes, refusals. |
-| `tests/gr2mpl_tests.do` | About 40 graphs across plot families, each exported by Stata and by `gr2mpl`, and regression checks on the record of what `gr2mpl` drew. |
+| `tests/gr2mpl_tests.do` | 165 graphs across plot families (164 on Stata 16.1), each exported by Stata and by `gr2mpl`, and 299 checks (298 on Stata 16.1) on the record of what `gr2mpl` drew. |
 | `gallery/gallery.do` | The gallery itself. |
 | `tests/reference/` | Two hand-written matplotlib charts used as targets during development. |
 
@@ -147,7 +147,8 @@ Tested on StataNow 19.5 and Stata 16.1 on macOS. Stata 17 and 18 and Windows are
 | `src/` | The installed files: both commands, help files, the renderer script, the scheme. |
 | `build/` | `gpolish.ado` is generated from `gpolish_template.ado` and the font-width tables by `make_ado.py`. Edit the template, not `src/gpolish.ado`. |
 | `gallery/` | Gallery script, images, page. |
-| `docs/` | Technical notes on Stata's graph object model. |
+| `benchmark/` | Label-placement benchmark: scripts, results and its own README. |
+| `docs/` | Technical notes on Stata's graph object model, and the placement search in pseudocode. |
 | `tests/` | Test scripts and reference charts. |
 
 ## How well does the placement work?

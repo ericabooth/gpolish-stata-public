@@ -143,9 +143,10 @@ When the graph already holds such text boxes or lines, {cmd:endlabel} prints a n
 {phang}
 {cmd:gpolish callout} adds a note of one or more lines, with a curved arrow to {opt to()}.
 If {opt at()} is omitted, the note is placed automatically near the target, clear of what is already drawn:
-the markers and lines of scatter, line, connected, rline, function, spike and dropline plots; bars, shaded areas
+the markers and lines of scatter, dot, line, connected, rline and function plots; bars, shaded areas
 and range plots (bar, rbar, area, rarea, rcap, rspike, rcapsym, which include histograms and confidence bands);
 reference lines from {opt xline()} and {opt yline()}; marker labels drawn by {opt mlabel()}; and other added text.
+It does not avoid spike and dropline plots or text drawn with {cmd:text()}.
 The box of each {opt mlabel()} label is estimated from its text, its size and its clock position, so it can be
 off by a little for unusual fonts, angles or positions given by {opt mlabvposition()}.
 Lines and shaded areas are covered by small boxes along their whole length. When one plot would need more than
@@ -389,10 +390,10 @@ returns the graph to its layout before the first run: the plot region where it w
 it was, and no added objects. A second {cmd:gpolish clear} changes nothing. If a recorded label was changed or
 removed by other means (for example in the Graph Editor), the next {cmd:endlabel} leaves that label as it is,
 hides the other labels of the earlier run, gives back its margin and restores the legend, and prints a note;
-{cmd:gpolish clear} removes every added text box. A graph holds at most one record box: a second
-{cmd:gpolish endlabel} writes its record into the box of the first. The record box is not drawn, but it is listed
+{cmd:gpolish clear} removes every added text box. {cmd:gpolish ptlabel} keeps a record box of its own, and
+a rerun of either command reuses its box. Record boxes are not drawn, but they are listed
 in the Graph Editor's object browser, and scripts that count {cmd:.plotregion1.added_text} should skip boxes whose
-text starts with {cmd:gpolish-endlabel}.
+text starts with {cmd:gpolish-endlabel} or {cmd:gpolish-ptlabel}.
 
 {pstd}
 {cmd:gpolish} 0.6.1 and earlier kept no such record. On a graph without a record, {cmd:gpolish endlabel} and
