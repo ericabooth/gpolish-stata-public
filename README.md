@@ -111,9 +111,9 @@ Start with the scheme and `gpolish`. Use `gr2mpl` when a chart needs something f
 
 ## Limits
 
-Stata's graph renderer cannot draw the following. `gpolish` prints a note for text at an unsupported angle, for inline colour tags in the graph title, and when `ptlabel` or an automatically placed callout cannot place every label without overlap; it names `gpolish render` where that can help.
+Stata's graph renderer cannot draw the following. `gpolish` prints a note for a text box at an unsupported angle, for inline colour tags in the graph title, and when `ptlabel` or an automatically placed callout cannot place every label without overlap; it names `gpolish render` where that can help.
 
-- **Text at an angle other than 0, 90 or 270 degrees.** The angle is stored in the graph and applied by `gr2mpl`.
+- **A text box at an angle other than 0, 90 or 270 degrees.** This covers `text()` and `gpolish` notes and callouts. The angle is stored in the graph and applied by `gr2mpl`. Stata itself can draw marker labels and axis labels at any angle.
 - **A soft halo behind text.** `halo` draws a white box in Stata, which can cover a nearby marker; `gr2mpl` draws a thin outline instead.
 - **Different colours inside one line of text**, and **filled arrow heads**.
 - **Layout commands on non-twoway graphs.** `endlabel`, `callout`, `note`, `arrow`, `brace`, `bracket`, `ptlabel`, `legend`, `geom` and `clear` stop with an error on graphs that are not twoway graphs. Plain `gpolish` (or `gpolish style`) still makes the title bold, and `gpolish render` (gr2mpl) can redraw bar, box, dot, matrix, `by()` and combined graphs.

@@ -282,7 +282,7 @@ Like the layout commands, {cmd:geom} works on twoway graphs only and stops with 
 {title:Limits}
 
 {pstd}Stata's renderer cannot draw the first four items below; the others are limits of {cmd:gpolish} itself.
-{cmd:gpolish} prints a note for text at an unsupported angle, for inline color tags in the graph title, and when
+{cmd:gpolish} prints a note for a text box at an unsupported angle, for inline color tags in the graph title, and when
 {cmd:endlabel}, {cmd:ptlabel} or an automatically placed callout or note cannot place every label without overlap.
 It stops with an error when {cmd:endlabel}, {cmd:callout}, {cmd:note}, {cmd:arrow}, {cmd:brace}, {cmd:bracket},
 {cmd:ptlabel}, {cmd:legend}, {cmd:geom} or {cmd:clear} is used on a graph that is not a twoway graph.
@@ -290,7 +290,7 @@ It stops with an error when {cmd:endlabel}, {cmd:callout}, {cmd:note}, {cmd:arro
 {p2colset 8 46 48 2}{...}
 {p2col:Limit}What happens{p_end}
 {p2line}
-{p2col:Text at an angle other than 0, 90 or 270}the angle is stored; {cmd:gpolish render} applies it{p_end}
+{p2col:Text box not at 0, 90 or 270 degrees}the angle is stored; {cmd:gpolish render} applies it (Stata can draw marker and axis labels at any angle){p_end}
 {p2col:Soft halo behind text}{opt halo} draws a white box, which can cover nearby markers{p_end}
 {p2col:Different colors inside one line of text}not possible; color whole labels{p_end}
 {p2col:Filled arrow heads}arrow heads are open{p_end}

@@ -589,7 +589,7 @@ end
 program _gpl_note
     args what detail
     if "`what'"=="rotate" {
-        di as txt "note: Stata cannot draw text at `detail' degrees (quarter turns only). The angle is stored in the graph;"
+        di as txt "note: Stata cannot draw a text box at `detail' degrees (quarter turns only). The angle is stored in the graph;"
         di as txt "      {bf:gpolish render} redraws the graph with matplotlib and applies it."
     }
     else if "`what'"=="crowded" {
@@ -2395,7 +2395,7 @@ program _gpl_limits
     di as txt _n "{bf:What gpolish can and cannot draw inside Stata}" _n
     di as txt "  Works in Stata" _col(43) "Needs {bf:gpolish render} (matplotlib)"
     di as txt "  {hline 38}  {hline 44}"
-    di as txt "  bold, left-aligned titles" _col(43) "text at angles other than 0/90/270 degrees"
+    di as txt "  bold, left-aligned titles" _col(43) "text boxes at angles other than 0/90/270"
     di as txt "  end-of-line labels with repel" _col(43) "soft white halo behind text (Stata: {bf:halo} = white box)"
     di as txt "  value columns, end dots" _col(43) "by(), bar, box, dot and combined graphs in the same style"
     di as txt "  auto-placed point labels and callouts" _col(43) "rounded corners on boxed text ({bf:gr2mpl, roundbox})"
