@@ -1,7 +1,9 @@
 """Sensitivity of gpolish ptlabel to its hand-set constants, and convergence of its four passes.
 
 Besides the six tuned settings in _gpl_placeparms(), the placement search in src/gpolish.ado uses
-constants that were set by hand during development, with the benchmark in view, and were not tuned:
+constants that were set by hand and were not tuned. The three overlap weights, the position penalties and
+the four passes were set before the benchmark existed. The leader charges, the trigger and the directions
+were set in release 0.6.0, after its first run:
     obstacle   weight 2 on overlap with markers, lines and other obstacles     (_gpl_hard)
     labels     weight 4 on overlap with other labels                            (_gpl_hard)
     edge       weight 1000 on a box beyond the plot region                      (_gpl_hard)
