@@ -1,4 +1,4 @@
-*! gr2mpl 0.6.0  18nov2026  redraw a Stata graph held in memory with matplotlib
+*! gr2mpl 0.6.0  23dec2026  redraw a Stata graph held in memory with matplotlib
 *! Walks the graph object (not the syntax), writes a JSON spec + serset CSVs,
 *! then runs gr2mpl_render.py (embedded Python if it has matplotlib, else a shell
 *! call). Writes a PNG, PDF, SVG or JPG image. Needs matplotlib 3.6 or later.

@@ -1,4 +1,4 @@
-*! gpolish 0.7.0  18nov2026  post-hoc polish + layout layer for Stata graphs
+*! gpolish 0.7.0  23dec2026  post-hoc polish + layout layer for Stata graphs
 *! Eric A. Booth, Sr Researcher, Texas 2036, eric.a.booth@gmail.com
 *! gpolish [style] | endlabel | callout | note | arrow | brace | bracket | ptlabel | legend | clear | render | limits | geom
 *! Requires Stata 16+. Uses undocumented graph-object members and gr_edit.

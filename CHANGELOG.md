@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.7.0 (2026-11-18)
+## 0.7.0 (2026-12-23)
 
 This release contains gpolish 0.7.0 and gr2mpl 0.6.0. The changes listed under 0.6.1 below were not released under their own tag and are part of this release too.
 

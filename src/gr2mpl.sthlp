@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.6.0  18nov2026}{...}
+{* *! version 0.6.0  23dec2026}{...}
 {viewerjumpto "Syntax" "gr2mpl##syntax"}{...}
 {viewerjumpto "Description" "gr2mpl##description"}{...}
 {viewerjumpto "Options" "gr2mpl##options"}{...}

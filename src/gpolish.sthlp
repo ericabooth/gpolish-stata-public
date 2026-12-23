@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.7.0  18nov2026}{...}
+{* *! version 0.7.0  23dec2026}{...}
 {viewerjumpto "Syntax" "gpolish##syntax"}{...}
 {viewerjumpto "Description" "gpolish##description"}{...}
 {viewerjumpto "Subcommands" "gpolish##subcommands"}{...}
