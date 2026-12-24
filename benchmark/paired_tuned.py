@@ -3,7 +3,7 @@
 Reads results/graphs.csv and results/extra/graphs_tuned.csv, prints, for each
 synthetic design, gpolish's share minus the tuned method's share over the 20
 test seeds (mean, 95 percent t interval, seeds higher/equal/lower), and with
---check stops if the figures quoted in the READMEs, help and CHANGELOG change.
+--check stops if the figures quoted in the READMEs and help change.
 
 Author: Eric A. Booth.
 """

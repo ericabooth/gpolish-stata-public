@@ -148,8 +148,8 @@ Objects added with gr_edit or the Graph Editor (what gpolish creates)
 
 Log scales
 - `dlg_tickpos`, `curmin/curmax` and the serset are all in raw data units, not logged.
-  Axis padding must be multiplicative on a log axis (an additive pad went negative and
-  collapsed the plot in an earlier version).
+  Axis padding must be multiplicative on a log axis (an additive pad can go negative and
+  collapse the plot).
 
 Other
 - Dates export as strings unless numerics are reformatted (`format %18.0g`) first.
