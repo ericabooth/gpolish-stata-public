@@ -919,14 +919,14 @@ ok `"`r(val)'"' != `"`s1'"'
 sysuse uslifeexp, clear
 * (the variable labels differ between Stata releases, so the order is built from them)
 local want
-foreach v in le_wm le_bm le_wf le_bf le {
+foreach v in le_wmale le_bmale le_wfemale le_bfemale le {
     local want `"`want'`: variable label `v''|"'
 }
 local want = substr(`"`want'"', 1, strlen(`"`want'"') - 1)
-twoway line le_wm le_bm le_wf le_bf le year, legend(cols(3))
+twoway line le_wmale le_bmale le_wfemale le_bfemale le year, legend(cols(3))
 rchk leg_rowfirst
 has "panel1.legend=`want'"
-twoway line le_wm le_bm le_wf le_bf le year, legend(cols(2) colfirst)
+twoway line le_wmale le_bmale le_wfemale le_bfemale le year, legend(cols(2) colfirst)
 rchk leg_colfirst
 * colfirst keeps matplotlib's column-first fill, so the keys do not read in plot order
 has "panel1.legend=`want'", absent

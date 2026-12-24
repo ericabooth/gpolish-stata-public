@@ -53,6 +53,7 @@
 
 {pstd}All sizes are in points and must be positive; a zero or negative {opt size()}, {opt headsize()}, {opt dotsize()}, {cmd:brace} {opt width()} or {cmd:bracket} {opt tick()}
 stops with r(198), as does a negative {opt gap()}, {opt xgap()}, {opt wrap()}, {opt pad()}, {opt offset()}, {opt msize()} or {cmd:arrow} {opt shrink()}.
+The default {opt size()} is 9.5 for {cmd:endlabel}, 8.6 for {cmd:ptlabel}, and 8.8 for {cmd:callout}, {cmd:note}, {cmd:brace} and {cmd:bracket}.
 Positions are in the units of the graph's axes.
 Each value in {opt at()}, {opt to()}, {opt from()} and the {opt x()}, {opt y0()}, {opt y1()}, {opt y()}, {opt x0()} and {opt x1()} of {cmd:bracket}
 may be a number or an expression, such as {cmd:to(td(21sep2001) 966)} on a date axis or
@@ -125,6 +126,8 @@ the room is made inside the plot region instead, so the labels sit between the a
 Lines on a second y axis are labeled at their own scale.
 {opt wrap(#)} wraps long labels on word boundaries at about # characters, measured by rendered width.
 {opt gap(#)} sets the minimum distance between the centres of neighbouring labels, in multiples of the font size per text line (default 1.3); wrapped labels get proportionally more room.
+{opt xgap(#)} is the distance in points between the line end and its label (default 8).
+{opt norepel} leaves each label at the height of its line end, even if labels overlap.
 Labels are kept within the height of the plot. When the labels need more height than the plot has, the first
 and last labels keep their room at the edges and every distance between neighbouring labels shrinks by the same
 factor, so the labels fill the plot height evenly in the order of the line ends, and {cmd:gpolish endlabel} gives
@@ -146,7 +149,8 @@ If {opt at()} is omitted, the note is placed automatically near the target, clea
 the markers and lines of scatter, dot, line, connected, rline and function plots; bars, shaded areas
 and range plots (bar, rbar, area, rarea, rcap, rspike, rcapsym, which include histograms and confidence bands);
 reference lines from {opt xline()} and {opt yline()}; marker labels drawn by {opt mlabel()}; and other added text.
-It does not avoid spike and dropline plots or text drawn with {cmd:text()}.
+It does not avoid spike, dropline, rconnected, rscatter or paired-coordinate plots ({cmd:pcspike}, {cmd:pcarrow}
+and the like), the second line of an rline plot, or text drawn with {cmd:text()}.
 The box of each {opt mlabel()} label is estimated from its text, its size and its clock position, so it can be
 off by a little for unusual fonts, angles or positions given by {opt mlabvposition()}.
 Lines and shaded areas are covered by small boxes along their whole length. When one plot would need more than
@@ -155,7 +159,10 @@ Lines and shaded areas are covered by small boxes along their whole length. When
 When the target lies inside the text, or {opt from()} equals {opt to()}, no arrow is drawn and {cmd:gpolish} says so.
 {opt segments(#)} must be 1 or more.
 {opt curve(#)} sets the bend (0 is straight; the sign sets the side).
+{opt headsize(#)} sets the size of the arrowhead in points (default 4.5), here and in {cmd:gpolish arrow}.
+{opt noarrow} leaves out the arrow.
 {opt halo} draws a white box behind the text.
+{opt angle(#)} turns the text; Stata draws it only at 0, 90 and 270 degrees (see {help gpolish##limits:Limits}).
 
 {phang}
 {cmd:gpolish note} adds a shaded box of text, for a finding or a call-out. It takes the same options as
@@ -230,7 +237,8 @@ grows quickly with the number of labels (about 40 seconds for 600). {opt maxlabe
 than # points before any edit; the default is 1000.
 Placement avoids the same drawn objects as an automatic {cmd:gpolish callout}.
 The package's benchmark (benchmark/README.md in the source repository) compares {cmd:ptlabel} with {cmd:labrepel},
-adjustText and ggrepel. {cmd:ptlabel} has the highest share of clean labels when a subset of points is labelled.
+adjustText and ggrepel. {cmd:ptlabel} has the highest share of clean labels when a subset of points is labelled,
+with one exception: for 19 of the 74 cars, ggrepel given the fitted line as an obstacle reaches 0.89 against 0.84.
 On the all-labelled synthetic test graphs it is level with ggrepel tuned on the same tuning graphs
 (0.99 against 0.98 with 30 points) or slightly ahead (0.92 against 0.89 with 60 points). With every point labelled on crowded real graphs, ggrepel tuned on the same
 tuning graphs scores higher in the original row order: 0.68 against 0.59 with every car in {cmd:auto} labelled and
@@ -281,7 +289,7 @@ Like the layout commands, {cmd:geom} works on twoway graphs only and stops with 
 {marker limits}{...}
 {title:Limits}
 
-{pstd}Stata's renderer cannot draw the first four items below; the others are limits of {cmd:gpolish} itself.
+{pstd}Stata's renderer cannot draw the first three items below; the others are limits of {cmd:gpolish} itself.
 {cmd:gpolish} prints a note for a text box at an unsupported angle, for inline color tags in the graph title, and when
 {cmd:endlabel}, {cmd:ptlabel} or an automatically placed callout or note cannot place every label without overlap.
 It stops with an error when {cmd:endlabel}, {cmd:callout}, {cmd:note}, {cmd:arrow}, {cmd:brace}, {cmd:bracket},
@@ -293,7 +301,7 @@ It stops with an error when {cmd:endlabel}, {cmd:callout}, {cmd:note}, {cmd:arro
 {p2col:Text box not at 0, 90 or 270 degrees}the angle is stored; {cmd:gpolish render} applies it (Stata can draw marker and axis labels at any angle){p_end}
 {p2col:Soft halo behind text}{opt halo} draws a white box, which can cover nearby markers{p_end}
 {p2col:Different colors inside one line of text}not possible; color whole labels{p_end}
-{p2col:Filled arrow heads}arrow heads are open{p_end}
+{p2col:Filled heads on {cmd:gpolish} arrows}arrow heads are open; {helpb twoway pcarrow} with {cmd:barbsize()} draws filled ones{p_end}
 {p2col:Labels that cannot all fit}{cmd:endlabel} reports how many pairs of labels overlap among the pairs it placed closer than {opt gap()} asks; {cmd:ptlabel} and automatic callouts report how many labels still overlap noticeably{p_end}
 {p2col:{cmd:graph bar}, {cmd:by()} and combined graphs}layout commands and {cmd:geom} are refused with a message; plain {cmd:gpolish} still makes the title bold; {helpb gr2mpl} redraws them{p_end}
 {p2col:{cmd:graph pie}}layout commands are refused; {helpb gr2mpl} does not redraw pie charts either{p_end}

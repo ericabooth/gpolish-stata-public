@@ -1,5 +1,5 @@
 """Build the character-width tables that gpolish embeds (ASCII 32-126, in ems).
-Usage: python make_fontwidths.py > fontwidths.mata.txt"""
+Usage: python make_fontwidths.py > fontwidths.json"""
 import sys, json, warnings
 warnings.filterwarnings("ignore")
 from matplotlib import font_manager as fm

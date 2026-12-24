@@ -167,7 +167,7 @@ for k in sorted(code): h.append(f'<a href="#{k}">{html.escape(INFO[k][0])}</a>')
 h.append("</nav>")
 md = ["# gpolish gallery", "",
       "Twenty-two Stata graphs, each drawn three ways: Stata's default look, the same graph with `scheme(pypolish)` and `gpolish` (still a Stata graph), and that graph redrawn in matplotlib by `gr2mpl`.", "",
-      "Every image is produced by [gallery.do](gallery.do). A browsable version is at <https://ericabooth.github.io/gpolish-stata-public/gallery/>.", "",
+      "The images come from [gallery.do](gallery.do); [make_sheets.py](make_sheets.py) joins the three images of each example into one strip. A browsable version is at <https://ericabooth.github.io/gpolish-stata-public/gallery/>.", "",
       FID_TXT + " [fidelity.md](fidelity.md) (per-item data in [fidelity.csv](fidelity.csv)).", "", INTRO_MD, ""]
 for k in sorted(code):
     t, blurb = INFO[k]

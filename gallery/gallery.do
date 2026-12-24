@@ -243,7 +243,7 @@ twoway (bar m x if x==1, barwidth(0.55) color("111 177 199")) (bar m x if x==2, 
        (rcap lo hi x, lcolor("26 26 26") lwidth(medium)) ///
     , scheme(pypolish) legend(off) `SZ' xlabel(1 "Nonunion" 2 "Union", `LS') xscale(range(0.4 3.3)) ///
     ylabel(0(2)10, `LS') yscale(range(0 10)) xtitle("") ytitle("") ///
-    title("Union members earned about a dollar more an hour", `TS') ///
+    title("Union members earned about a dollar and a half more an hour", `TS') ///
     subtitle("Mean hourly wage (1988 dollars), with 95% confidence intervals", `SS') note("Source: NLSW 1988 extract.", `NS')
 gpolish
 gpolish brace "95% confidence" "interval", from(2.33 `lo2') to(2.33 `hi2') flip width(5)
@@ -325,7 +325,7 @@ local lo = r(min)
 quietly summarize date if close==`lo'
 local dlo = r(mean)
 line close date, scheme(pypolish) legend(off) `SZ' lcolor("11 93 122") lwidth(medium) ///
-    title("The S&P 500 fell 12 percent in 2001", `TS') subtitle("Daily closing value", `SS') ///
+    title("The S&P 500 fell about 11 percent in 2001", `TS') subtitle("Daily closing value", `SS') ///
     note("Source: Stata sp500 dataset (Yahoo! Finance).", `NS') ///
     xtitle("") ytitle("") ylabel(, `LS' format(%9.0fc)) xlabel(, `LS' format(%tdMon_CCYY)) graphregion(margin(r+5))
 gpolish
@@ -366,7 +366,7 @@ twoway (rcap lo hi k, horizontal lcolor("11 93 122") lwidth(medthick) msize(zero
     xline(0, lcolor("120 120 120") lwidth(thin)) xlabel(, `LS' grid glcolor("228 228 228") glwidth(thin)) ///
     title("A college degree is worth about three dollars an hour", `TS') ///
     subtitle("Change in hourly wage (1988 dollars), with 95% confidence intervals", `SS') ///
-    note("Source: NLSW 1988 extract. Linear regression of hourly wage; N = 2,231.", `NS') xtitle("") ytitle("")
+    note("Source: NLSW 1988 extract. Linear regression of hourly wage; N = 1,868.", `NS') xtitle("") ytitle("")
 gpolish
 shotBC 13_coef
 

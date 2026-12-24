@@ -21,7 +21,8 @@ This is pseudocode for the placement search in `_gpl_place()` and its helpers in
 O = empty list of boxes (x0, y0, x1, y1)
 for each drawn plot in the graph:
     scatter, connected, dot with a visible marker: one square of half-width rad_plot per point
-    connected, line, rline, function: one square 4 pt wide every 4 pt along each segment (at most 400 per segment)
+    connected, line, function, and the first line of an rline plot: one square 4 pt wide every 4 pt
+        along each segment (at most 400 per segment)
     bar, rbar: one box per bar (bar width, else 2 pt)
     area, rarea: strips at most 4 pt wide between neighbouring positions (at most 200 per interval)
     (line squares and area strips: past 20,000 per plot, neighbours merge into equal groups, one box each)

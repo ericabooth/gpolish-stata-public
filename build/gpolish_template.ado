@@ -2401,8 +2401,8 @@ program _gpl_limits
     di as txt "  auto-placed point labels and callouts" _col(43) "rounded corners on boxed text ({bf:gr2mpl, roundbox})"
     di as txt "  curved arrows (open heads), brackets"
     di as txt "  legend text coloured like its keys" _n
-    di as txt "  Neither draws different colours inside one line of text (colour whole labels instead),"
-    di as txt "  filled arrow heads, or pie charts." _n
+    di as txt "  Neither draws different colours inside one line of text (colour whole labels instead)"
+    di as txt "  or pie charts. Arrows added by gpolish have open heads." _n
     di as txt "  The output of gpolish is still a Stata graph (edit, combine, export to any format)."
     di as txt "  {bf:gpolish render} carries every gpolish edit into the matplotlib version and writes a PNG, PDF, SVG or JPG file."
 end

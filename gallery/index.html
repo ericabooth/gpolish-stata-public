@@ -253,7 +253,7 @@ twoway (bar m x if x==1, barwidth(0.55) color(&quot;111 177 199&quot;)) (bar m x
        (rcap lo hi x, lcolor(&quot;26 26 26&quot;) lwidth(medium)) ///
     , scheme(pypolish) legend(off) xsize(7) ysize(4.6) xlabel(1 &quot;Nonunion&quot; 2 &quot;Union&quot;, labsize(9pt)) xscale(range(0.4 3.3)) ///
     ylabel(0(2)10, labsize(9pt)) yscale(range(0 10)) xtitle(&quot;&quot;) ytitle(&quot;&quot;) ///
-    title(&quot;Union members earned about a dollar more an hour&quot;, size(13.5pt)) ///
+    title(&quot;Union members earned about a dollar and a half more an hour&quot;, size(13.5pt)) ///
     subtitle(&quot;Mean hourly wage (1988 dollars), with 95% confidence intervals&quot;, size(10pt)) note(&quot;Source: NLSW 1988 extract.&quot;, size(8pt))
 gpolish
 gpolish brace &quot;95% confidence&quot; &quot;interval&quot;, from(2.33 `lo2&#x27;) to(2.33 `hi2&#x27;) flip width(5)
@@ -336,7 +336,7 @@ local lo = r(min)
 quietly summarize date if close==`lo&#x27;
 local dlo = r(mean)
 line close date, scheme(pypolish) legend(off) xsize(7) ysize(4.6) lcolor(&quot;11 93 122&quot;) lwidth(medium) ///
-    title(&quot;The S&amp;P 500 fell 12 percent in 2001&quot;, size(13.5pt)) subtitle(&quot;Daily closing value&quot;, size(10pt)) ///
+    title(&quot;The S&amp;P 500 fell about 11 percent in 2001&quot;, size(13.5pt)) subtitle(&quot;Daily closing value&quot;, size(10pt)) ///
     note(&quot;Source: Stata sp500 dataset (Yahoo! Finance).&quot;, size(8pt)) ///
     xtitle(&quot;&quot;) ytitle(&quot;&quot;) ylabel(, labsize(9pt) format(%9.0fc)) xlabel(, labsize(9pt) format(%tdMon_CCYY)) graphregion(margin(r+5))
 gpolish
@@ -377,7 +377,7 @@ twoway (rcap lo hi k, horizontal lcolor(&quot;11 93 122&quot;) lwidth(medthick) 
     xline(0, lcolor(&quot;120 120 120&quot;) lwidth(thin)) xlabel(, labsize(9pt) grid glcolor(&quot;228 228 228&quot;) glwidth(thin)) ///
     title(&quot;A college degree is worth about three dollars an hour&quot;, size(13.5pt)) ///
     subtitle(&quot;Change in hourly wage (1988 dollars), with 95% confidence intervals&quot;, size(10pt)) ///
-    note(&quot;Source: NLSW 1988 extract. Linear regression of hourly wage; N = 2,231.&quot;, size(8pt)) xtitle(&quot;&quot;) ytitle(&quot;&quot;)
+    note(&quot;Source: NLSW 1988 extract. Linear regression of hourly wage; N = 1,868.&quot;, size(8pt)) xtitle(&quot;&quot;) ytitle(&quot;&quot;)
 gpolish
 gr2mpl, saving(figure.png) replace</pre></details></section>
 <section id="14_histogram"><h2>Histogram</h2><p>A note with a curved arrow; text position given by hand here.</p><div class="row">

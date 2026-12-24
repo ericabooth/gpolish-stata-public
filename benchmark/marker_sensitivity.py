@@ -35,7 +35,7 @@ def main():
             cells = []
             for m in methods:
                 # graph shares rounded to 4 decimals as in results/graphs.csv, so that the 2.75 pt column
-                # matches results/summary.md exactly
+                # matches results/summary.md to within 0.01 (rounding)
                 vals = [st.mean(float(score.fmt(r[key])) for r in res[(t, d, m)]) if (t, d, m) in res
                         else float("nan") for t, _ in THRESHOLDS]
                 cells.append(" / ".join(f"{v:.2f}" for v in vals))

@@ -184,6 +184,7 @@ Other differences are limits of the translation:
 {p 8 12 2}o Minor tick labels from {cmd:xmlabel()} and {cmd:ymlabel()} are drawn at 80% of the major tick-label size; ticks from {cmd:xmtick()} and {cmd:ymtick()} without labels are not drawn.{p_end}
 {p 8 12 2}o A graph made with {cmd:nodraw} holds no tick positions until Stata draws it. {cmd:gr2mpl} then draws it first with graphics off, so no Graph window opens or changes, prints a note, and makes the graph that was current before current again. The output is the same as for the displayed graph. If the graph cannot be drawn, {cmd:gr2mpl} stops with an error that asks for {cmd:graph display}.{p_end}
 {p 8 12 2}o {cmd:xscale(alt)} is not followed: the x axis stays at the bottom. When Stata draws both y axes on one side (as it does with a third y axis), the second is drawn on the other side.{p_end}
+{p 8 12 2}o Weighted markers are drawn at one size, {cmd:jitter()} is not reproduced, and {cmd:rcapsym} is drawn without its end symbols.{p_end}
 {p 8 12 2}o Text does not land exactly where Stata puts it. Across the 22 graphs in the gallery, half of all text items sit within 10 points (about 3.5 mm) of their position in Stata's own export and 90 percent within 21 points; legend entries move the most, with a median of 26 points. Fewer than 1 item in 10 sits within 5 points. {cmd:gr2mpl} can also thin a long colour-key legend, dropping some of its labels. Compare the two images before using a translated figure in print.{p_end}
 
 

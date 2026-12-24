@@ -11,7 +11,7 @@
 | Piece | What it does | Output |
 |---|---|---|
 | `scheme(pypolish)` | Static defaults: white background, left-aligned titles, light horizontal grid, horizontal axis labels, a restrained palette. | Stata graph |
-| `gpolish` | Reads the drawn graph and adds direct labels, callouts, point labels and brackets. A layout step places them clear of markers, lines, bars, shaded areas, range plots, `xline()` and `yline()` reference lines, marker labels drawn by `mlabel()` (their size is estimated from the text), labels added earlier and the edges of the plot. It does not avoid text drawn with `text()`, or spike and dropline plots. Bracket and brace labels are also an exception: `gpolish bracket` and `gpolish brace` set their labels at a fixed position (beside the spine, or beyond the brace tip) and do not check them against the data. | Stata graph |
+| `gpolish` | Reads the drawn graph and adds direct labels, callouts, point labels and brackets. A layout step places them clear of markers, lines, bars, shaded areas, range plots, `xline()` and `yline()` reference lines, marker labels drawn by `mlabel()` (their size is estimated from the text), labels added earlier and the edges of the plot. It does not avoid text drawn with `text()`, spike, dropline, rconnected, rscatter or paired-coordinate plots (`pcspike`, `pcarrow` and the like), or the second line of an `rline` plot. Bracket and brace labels are also an exception: `gpolish bracket` and `gpolish brace` set their labels at a fixed position (beside the spine, or beyond the brace tip) and do not check them against the data. | Stata graph |
 | `gr2mpl` | Redraws the graph held in memory with matplotlib, including every `gpolish` edit. Handles `graph bar`, box, dot, `graph matrix`, `by()` and combined graphs too. | PNG, PDF, SVG or JPG image |
 
 `gpolish` needs only Stata. `gr2mpl` needs Python with matplotlib 3.6 or later and numpy.
@@ -70,7 +70,7 @@ In batch mode (`stata -b`) and console Stata there is no Graph window, so `graph
 | `gpolish legend` | Colour legend text to match its keys. |
 | `gpolish clear` | Remove everything the layout commands added, and undo `endlabel`'s margin and legend changes. |
 | `gpolish render` | Hand the finished graph to `gr2mpl`. |
-| `gpolish limits` | List what Stata's renderer cannot draw. |
+| `gpolish limits` | List what `gpolish` can and cannot draw inside Stata. |
 | `gpolish geom` | Report the drawn geometry (size, plot box, data-to-device transform) in `r()`, for programmers. |
 
 Positions in `at()`, `to()` and `from()`, and bracket's `x()`, `y0()`, `y1()`, `y()`, `x0()` and `x1()`, may be expressions, so a note on a date axis can be written `to(td(21sep2001) 966)`. An expression may use the results of the previous command, such as `to(1999 r(max))` after `summarize`; `gpolish` leaves `r()` as it found it, except after `gpolish geom` and `gpolish render`. Positions are read on the first x and y axes. On a graph with a second axis, the options `xaxis(#)` and `yaxis(#)` of `callout`, `note`, `arrow`, `brace`, `bracket` and `ptlabel` say which axis a position belongs to.
@@ -96,7 +96,7 @@ Twenty-two examples, each drawn three ways: Stata's default, `pypolish` + `gpoli
 
 The gallery covers lines, scatters, `marginsplot`, coefficient and added-variable plots, histograms, bars, box plots, `by()` panels, combined graphs, a flow chart, a heatmap, a scatterplot matrix, a dendrogram, and output from the community commands `coefplot`, `statplot` and `heatplot`.
 
-All gallery images come from one script, [gallery/gallery.do](gallery/gallery.do).
+The gallery images come from [gallery/gallery.do](gallery/gallery.do); [gallery/make_sheets.py](gallery/make_sheets.py) joins them into the three-panel strips.
 
 ## When to use which
 
@@ -105,21 +105,22 @@ All gallery images come from one script, [gallery/gallery.do](gallery/gallery.do
 | Result | A Stata graph: editable, combinable, exports to any format | An image file: PNG, PDF, SVG or JPG, set by the `saving()` extension |
 | Needs | Stata 16+ | Stata 16+, Python, matplotlib 3.6+, numpy |
 | Graph families | twoway (title edit on any family) | twoway, bar, box, dot, matrix, `by()`, combine |
-| Ceiling | Stata's renderer | Anything matplotlib can draw |
+| Ceiling | What Stata's renderer draws | What `gr2mpl` translates (see [Limits](#limits)) |
 
-Start with the scheme and `gpolish`. Use `gr2mpl` when a chart needs something from the list below, or when the graph is not a twoway graph.
+Start with the scheme and `gpolish`. Use `gr2mpl` when a chart needs a soft halo behind text or a text box at an angle other than 0, 90 or 270 degrees, or when the graph is not a twoway graph.
 
 ## Limits
 
-Stata's graph renderer cannot draw the following. `gpolish` prints a note for a text box at an unsupported angle, for inline colour tags in the graph title, and when `ptlabel` or an automatically placed callout cannot place every label without overlap; it names `gpolish render` where that can help.
+Stata's graph renderer cannot draw the first three items below; the others are limits of `gpolish` itself. `gpolish` prints a note for a text box at an unsupported angle, for inline colour tags in the graph title, and when `ptlabel` or an automatically placed callout cannot place every label without overlap; it names `gpolish render` where that can help.
 
 - **A text box at an angle other than 0, 90 or 270 degrees.** This covers `text()` and `gpolish` notes and callouts. The angle is stored in the graph and applied by `gr2mpl`. Stata itself can draw marker labels and axis labels at any angle.
 - **A soft halo behind text.** `halo` draws a white box in Stata, which can cover a nearby marker; `gr2mpl` draws a thin outline instead.
-- **Different colours inside one line of text**, and **filled arrow heads**.
+- **Different colours inside one line of text.** `gr2mpl` does not draw these either.
+- **Filled heads on `gpolish` arrows.** `gpolish` draws its arrows from line segments, so their heads are open, also in `gr2mpl`. For a filled head use `twoway pcarrow` with `barbsize()`.
 - **Layout commands on non-twoway graphs.** `endlabel`, `callout`, `note`, `arrow`, `brace`, `bracket`, `ptlabel`, `legend`, `geom` and `clear` stop with an error on graphs that are not twoway graphs. Plain `gpolish` (or `gpolish style`) still makes the title bold, and `gpolish render` (gr2mpl) can redraw bar, box, dot, matrix, `by()` and combined graphs.
 - **End labels beside a y axis on an `aspectratio()` graph.** `endlabel` stops with an error before any edit when the graph has `aspectratio()` and a y axis is drawn on the labelled side (`yaxis(2)`, `yscale(alt)`, or `side(left)` with the usual left axis). It cannot make room for the labels there without changing the axis scale.
 
-`gr2mpl` does not draw contour plots or pie charts. It skips a layer on a second x axis or a third y axis, reference lines and `text()` on those axes, and a `by()` graph inside `graph combine`. Each skipped item is named in a note, and skipped layers are also listed in `r(unsupported)`. With two y axes, `gr2mpl` draws each axis on the side Stata used, and `yscale(alt)` puts the y axis on the right. It does not follow `xscale(alt)`: the x axis stays at the bottom. When Stata draws both y axes on one side, as it does with a third y axis, `gr2mpl` draws the second on the other side. It follows `aspectratio()` in a single graph but not in `by()` panels or `graph combine` members, and it does not draw minor ticks without labels (`xmtick()`, `ymtick()`).
+`gr2mpl` does not draw contour plots or pie charts. It skips a layer on a second x axis or a third y axis, reference lines and `text()` on those axes, and a `by()` graph or a combined graph inside `graph combine`. Each skipped item is named in a note, and skipped layers are also listed in `r(unsupported)`. With two y axes, `gr2mpl` draws each axis on the side Stata used, and `yscale(alt)` puts the y axis on the right. It does not follow `xscale(alt)`: the x axis stays at the bottom. When Stata draws both y axes on one side, as it does with a third y axis, `gr2mpl` draws the second on the other side. It follows `aspectratio()` in a single graph but not in `by()` panels or `graph combine` members, and it does not draw minor ticks without labels (`xmtick()`, `ymtick()`).
 
 Three further cautions:
 
@@ -153,7 +154,6 @@ Tested on StataNow 19.5 and Stata 16.1 on macOS. Stata 17 and 18 and Windows are
 
 ## How well does the placement work?
 
-<!-- BENCHNUMBERS -->
 The [benchmark](benchmark/README.md) scores `gpolish ptlabel` against Stata's own `mlabel()`, `labrepel`, adjustText (Python) and ggrepel (R) on four real-data scenarios and three synthetic designs (20 test seeds each), with every label measured by the same rule. A label is clean when it overlaps no other label, touches no marker, crosses no fit line and stays inside the plot. Two further columns show ggrepel given every data point and the marker size ("informed ggrepel"), and the current `gpolish` code with the hand-set settings of release 0.6.0.
 
 When a subset of points is labelled (12 of 63 countries, 19 of 74 cars, or 20 of 60 synthetic points), 0.84 to 1.00 of `gpolish`'s labels are clean, against 0.16 to 0.40 for ggrepel at its defaults and 0.63 to 0.86 for informed ggrepel. When every point is labelled, `gpolish` has the highest clean share of the five methods at their defaults with every country labelled (0.75, against 0.57 for ggrepel and 0.67 for informed ggrepel) and in both all-labelled synthetic designs (0.99 and 0.92, against 0.59 and 0.60 for ggrepel and 0.96 and 0.86 for informed ggrepel). With every car labelled it is ahead of ggrepel at its defaults and close to informed ggrepel at ggrepel's default limit of 10,000 iterations: 0.59 of its labels are clean, against 0.51 and 0.58, and 0.35 are clean and within 3 ems of their point, against 0.31 and 0.34. With a tenfold iteration limit, which ggrepel still reached on most graphs, both ggrepel columns pass it with every car labelled (clean shares 0.64 and 0.74), though not with every country labelled (0.62 and 0.70 against 0.75); adjustText with its limit raised from 100 to 1,000 iterations reaches 0.46 with every car labelled and 0.41 with every country. The benchmark's metric counts fit-line crossings, and only `gpolish` avoids the line by default: given the line as an obstacle, informed ggrepel places one more of the 19 car labels cleanly (0.89 against 0.84), inside the range row order alone gives `gpolish` (0.74 to 0.89). With release 0.6.0's settings, the all-labelled synthetic clean shares are 0.96 and 0.83, close to informed ggrepel's, so the tuning accounts for most of `gpolish`'s lead over informed ggrepel there. With every country labelled, the 0.6.0 settings lead instead: 0.83 of labels are clean, against 0.75 with the tuned settings. With 19 of 74 cars labelled they also place one more of the 19 car labels cleanly (0.89 against 0.84), inside the range row order alone gives `gpolish` (0.74 to 0.89).
@@ -164,7 +164,7 @@ By other measures `gpolish` does worse than ggrepel. Its labels are farther from
 
 Label boxes were checked against the drawn text at 600 dpi for a sample of isolated labels (about 845 across 10 scenarios; see the measurement audit in [benchmark/README.md](benchmark/README.md#measurement-audit)). That check found that earlier runs measured text at 72 dpi, which made every method's boxes 1 to 2 points too wide and 0.4 points too tall; with the corrected boxes no clean share fell, and adjustText's rose most (by 0.03 to 0.19). [benchmark/README.md](benchmark/README.md) gives every result, including the measurement audit and the row-order, scaling, font-size and marker-distance tests.
 
-Two caveats apply to the numbers above. First, each real-data cell is one graph, in the original row order. With every car labelled, the original order's clean share (0.59) equals the highest of 10 separate random row orders (median 0.54). Second, `gpolish`'s search measures each label with a box unlike the drawn text the benchmark scores. Its core is 0.4 font sizes tall, shorter than the text, and it is padded by 3 points on every side, so the padded box is about 9.4 points tall at 8.6-point type, taller than the 8.65-point text box. The search ranks positions by an overlap cost and does not require the padded box to be clear. A check made after the results were seen rescored its labels with both boxes: with the core box the clean shares rose, and with the padded box they fell, by up to 0.27 (0.59 to 0.32 with every car labelled). No setting was changed ([benchmark/results/box_sensitivity.md](benchmark/results/box_sensitivity.md)).
+Two caveats apply to the numbers above. First, each real-data cell is one graph, in the original row order. With every car labelled, the original order's clean share (0.59) equals the highest of 10 separate random row orders (median 0.54). Second, `gpolish`'s search measures each label with a box unlike the drawn text the benchmark scores. Its core is 0.4 font sizes tall, shorter than the text, and it is padded by 3 points on every side, so the padded box is about 9.4 points tall at 8.6-point type, taller than the 8.65-point text box. The search ranks positions by an overlap cost and does not require the padded box to be clear. A check made after the results were seen rescored its labels with both boxes: with the core box the clean shares rose or stayed at 1.00, and with the padded box they fell or stayed at 1.00. The largest fall was 0.27 (0.59 to 0.32 with every car labelled). No setting was changed ([benchmark/results/box_sensitivity.md](benchmark/results/box_sensitivity.md)).
 
 `gpolish`'s six placement settings were chosen on separate tuning seeds, not on the scenarios reported. The test data still influenced them: the 0.6.0 starting point was set by hand while looking at test seeds 1 to 6 and three of the real-data scenarios, the tuning objective was revised once after viewing test images, and the leader-line search was added after the first benchmark run. [benchmark/README.md](benchmark/README.md#tuning) describes the process.
 

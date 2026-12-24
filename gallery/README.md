@@ -2,7 +2,7 @@
 
 Twenty-two Stata graphs, each drawn three ways: Stata's default look, the same graph with `scheme(pypolish)` and `gpolish` (still a Stata graph), and that graph redrawn in matplotlib by `gr2mpl`.
 
-Every image is produced by [gallery.do](gallery.do). A browsable version is at <https://ericabooth.github.io/gpolish-stata-public/gallery/>.
+The images come from [gallery.do](gallery.do); [make_sheets.py](make_sheets.py) joins the three images of each example into one strip. A browsable version is at <https://ericabooth.github.io/gpolish-stata-public/gallery/>.
 
 How closely the gr2mpl images place text compared with Stata's own export is measured for all twenty-two graphs in [fidelity.md](fidelity.md) (per-item data in [fidelity.csv](fidelity.csv)).
 
@@ -292,7 +292,7 @@ twoway (bar m x if x==1, barwidth(0.55) color("111 177 199")) (bar m x if x==2, 
        (rcap lo hi x, lcolor("26 26 26") lwidth(medium)) ///
     , scheme(pypolish) legend(off) xsize(7) ysize(4.6) xlabel(1 "Nonunion" 2 "Union", labsize(9pt)) xscale(range(0.4 3.3)) ///
     ylabel(0(2)10, labsize(9pt)) yscale(range(0 10)) xtitle("") ytitle("") ///
-    title("Union members earned about a dollar more an hour", size(13.5pt)) ///
+    title("Union members earned about a dollar and a half more an hour", size(13.5pt)) ///
     subtitle("Mean hourly wage (1988 dollars), with 95% confidence intervals", size(10pt)) note("Source: NLSW 1988 extract.", size(8pt))
 gpolish
 gpolish brace "95% confidence" "interval", from(2.33 `lo2') to(2.33 `hi2') flip width(5)
@@ -402,7 +402,7 @@ local lo = r(min)
 quietly summarize date if close==`lo'
 local dlo = r(mean)
 line close date, scheme(pypolish) legend(off) xsize(7) ysize(4.6) lcolor("11 93 122") lwidth(medium) ///
-    title("The S&P 500 fell 12 percent in 2001", size(13.5pt)) subtitle("Daily closing value", size(10pt)) ///
+    title("The S&P 500 fell about 11 percent in 2001", size(13.5pt)) subtitle("Daily closing value", size(10pt)) ///
     note("Source: Stata sp500 dataset (Yahoo! Finance).", size(8pt)) ///
     xtitle("") ytitle("") ylabel(, labsize(9pt) format(%9.0fc)) xlabel(, labsize(9pt) format(%tdMon_CCYY)) graphregion(margin(r+5))
 gpolish
@@ -452,7 +452,7 @@ twoway (rcap lo hi k, horizontal lcolor("11 93 122") lwidth(medthick) msize(zero
     xline(0, lcolor("120 120 120") lwidth(thin)) xlabel(, labsize(9pt) grid glcolor("228 228 228") glwidth(thin)) ///
     title("A college degree is worth about three dollars an hour", size(13.5pt)) ///
     subtitle("Change in hourly wage (1988 dollars), with 95% confidence intervals", size(10pt)) ///
-    note("Source: NLSW 1988 extract. Linear regression of hourly wage; N = 2,231.", size(8pt)) xtitle("") ytitle("")
+    note("Source: NLSW 1988 extract. Linear regression of hourly wage; N = 1,868.", size(8pt)) xtitle("") ytitle("")
 gpolish
 gr2mpl, saving(figure.png) replace
 ```

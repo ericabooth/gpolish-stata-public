@@ -1,6 +1,6 @@
 # Label-placement benchmark: sensitivity to the 3-em cutoff
 
-Main set. Each cell gives a method's mean clean-and-near share with the cutoff at 2, 3, 4, 6 ems, in that order. The 3-em value matches results/summary.md.
+Main set. Each cell gives a method's mean clean-and-near share with the cutoff at 2, 3, 4, 6 ems, in that order. The 3-em value matches results/summary.md to within 0.01 (rounding).
 
 | Scenario | Stata mlabel() | labrepel (Stata) | gpolish ptlabel (Stata) | gpolish 0.6.0 settings | adjustText (Python) | ggrepel (R) | ggrepel (informed) |
 |---|---|---|---|---|---|---|---|

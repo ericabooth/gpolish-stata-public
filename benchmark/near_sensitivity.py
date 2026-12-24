@@ -33,7 +33,8 @@ def main():
     mean = {k: st.mean(v) for k, v in res.items()}
     out = ["# Label-placement benchmark: sensitivity to the 3-em cutoff", "",
            "Main set. Each cell gives a method's mean clean-and-near share with the cutoff at "
-           + ", ".join(f"{c:g}" for c in CUTOFFS) + " ems, in that order. The 3-em value matches results/summary.md.", "",
+           + ", ".join(f"{c:g}" for c in CUTOFFS) + " ems, in that order. "
+           "The 3-em value matches results/summary.md to within 0.01 (rounding).", "",
            "| Scenario | " + " | ".join(NAMES[m] for m in methods) + " |", "|---|" + "---|" * len(methods)]
     for d, dname in designs:
         cells = [" / ".join(f"{mean[(c, d, m)]:.2f}" if (c, d, m) in mean else "nan" for c in CUTOFFS)
