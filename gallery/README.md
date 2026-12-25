@@ -145,7 +145,7 @@ line le_wfemale le_wmale le_bfemale le_bmale year, scheme(pypolish) legend(off) 
 gpolish
 gpolish endlabel, values dots
 gpolish callout "1918 influenza" "pandemic", to(1918.6 30.6)
-gpolish callout "By 1999 the gap" "was 5 years", to(1997.3 77.2)
+gpolish callout "By 1999 the gap among" "women was 5 years", to(1997.3 77.2)
 gr2mpl, saving(figure.png) replace
 ```
 
