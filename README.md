@@ -4,7 +4,7 @@
 
 <img width="1000" alt="A Stata line chart before and after gpolish" src="images/before_after.png" />
 
-*Left: Stata's default look. Right: the same graph with `scheme(pypolish)`, a few graph options (line colours, subtitle, note, axis labels) and four `gpolish` commands: the title edit, end labels and two callouts. Both are Stata graphs, and both use the series labels set with `label var`. The code is [gallery example 04](gallery/README.md#multi-series-lines).*
+*Left: Stata's default look. Right: the same graph with `scheme(pypolish)`, a few graph options (line colours, subtitle, note, axis labels) and `gpolish` commands for the title edit, end labels and two callouts. Both are Stata graphs, and both use the series labels set with `label var`. The code is [gallery example 04](gallery/README.md#multi-series-lines).*
 
 ## What is in the package
 
@@ -79,7 +79,7 @@ Because `gpolish` reads the drawn graph and not your command, it also works on g
 
 ## Gallery
 
-Twenty-two examples, each drawn three ways: Stata's default, `pypolish` + `gpolish`, and the `gr2mpl` render.
+Each example shows Stata's default, `pypolish` + `gpolish`, and the `gr2mpl` render side by side.
 
 - **[Browse the gallery](https://ericabooth.github.io/gpolish-stata-public/gallery/)** (page with full-size images and code)
 - [Gallery on GitHub](gallery/README.md)
@@ -122,7 +122,7 @@ Stata's graph renderer cannot draw the first three items below; the others are l
 
 `gr2mpl` does not draw contour plots or pie charts. It skips a layer on a second x axis or a third y axis, reference lines and `text()` on those axes, and a `by()` graph or a combined graph inside `graph combine`. Each skipped item is named in a note, and skipped layers are also listed in `r(unsupported)`. With two y axes, `gr2mpl` draws each axis on the side Stata used, and `yscale(alt)` puts the y axis on the right. It does not follow `xscale(alt)`: the x axis stays at the bottom. When Stata draws both y axes on one side, as it does with a third y axis, `gr2mpl` draws the second on the other side. It follows `aspectratio()` in a single graph but not in `by()` panels or `graph combine` members, and it does not draw minor ticks without labels (`xmtick()`, `ymtick()`).
 
-Three further cautions:
+Other cautions:
 
 - Both commands rely on undocumented parts of Stata's graph objects and on `gr_edit`. A future Stata release could change them. [docs/OBJECT_MODEL.md](docs/OBJECT_MODEL.md) records what is used.
 - Label spacing depends on the font. `gpolish` has width tables for 16 common fonts and falls back to Arial's widths, with a note, for any other. It reads the font from `graph set window fontface`, or from `graph set svg fontface` in batch mode; `global GPOLISH_FONT` names it directly (see the [quick start](#quick-start)).
@@ -154,7 +154,7 @@ Tested on StataNow 19.5 and Stata 16.1 on macOS. Stata 17 and 18 and Windows are
 
 ## How well does the placement work?
 
-The [benchmark](benchmark/README.md) scores `gpolish ptlabel` against Stata's own `mlabel()`, `labrepel`, adjustText (Python) and ggrepel (R) on four real-data scenarios and three synthetic designs (20 test seeds each), with every label measured by the same rule. A label is clean when it overlaps no other label, touches no marker, crosses no fit line and stays inside the plot. Two further columns show ggrepel given every data point and the marker size ("informed ggrepel"), and the current `gpolish` code with the hand-set settings of release 0.6.0.
+The [benchmark](benchmark/README.md) scores `gpolish ptlabel` against Stata's own `mlabel()`, `labrepel`, adjustText (Python) and ggrepel (R) on four real-data scenarios and three synthetic designs (20 test seeds each), with every label measured by the same rule. A label is clean when it overlaps no other label, touches no marker, crosses no fit line and stays inside the plot. Other columns show ggrepel given every data point and the marker size ("informed ggrepel"), and the current `gpolish` code with the hand-set settings of release 0.6.0.
 
 When a subset of points is labelled (12 of 63 countries, 19 of 74 cars, or 20 of 60 synthetic points), 0.84 to 1.00 of `gpolish`'s labels are clean, against 0.16 to 0.40 for ggrepel at its defaults and 0.63 to 0.86 for informed ggrepel. When every point is labelled, `gpolish` has the highest clean share of the five methods at their defaults with every country labelled (0.75, against 0.57 for ggrepel and 0.67 for informed ggrepel) and in both all-labelled synthetic designs (0.99 and 0.92, against 0.59 and 0.60 for ggrepel and 0.96 and 0.86 for informed ggrepel). With every car labelled it is ahead of ggrepel at its defaults and close to informed ggrepel at ggrepel's default limit of 10,000 iterations: 0.59 of its labels are clean, against 0.51 and 0.58, and 0.35 are clean and within 3 ems of their point, against 0.31 and 0.34. With a tenfold iteration limit, which ggrepel still reached on most graphs, both ggrepel columns pass it with every car labelled (clean shares 0.64 and 0.74), though not with every country labelled (0.62 and 0.70 against 0.75); adjustText with its limit raised from 100 to 1,000 iterations reaches 0.46 with every car labelled and 0.41 with every country. The benchmark's metric counts fit-line crossings, and only `gpolish` avoids the line by default: given the line as an obstacle, informed ggrepel places one more of the 19 car labels cleanly (0.89 against 0.84), inside the range row order alone gives `gpolish` (0.74 to 0.89). With release 0.6.0's settings, the all-labelled synthetic clean shares are 0.96 and 0.83, close to informed ggrepel's, so the tuning accounts for most of `gpolish`'s lead over informed ggrepel there. With every country labelled, the 0.6.0 settings lead instead: 0.83 of labels are clean, against 0.75 with the tuned settings. With 19 of 74 cars labelled they also place one more of the 19 car labels cleanly (0.89 against 0.84), inside the range row order alone gives `gpolish` (0.74 to 0.89).
 
@@ -164,11 +164,11 @@ By other measures `gpolish` does worse than ggrepel. Its labels are farther from
 
 Label boxes were checked against the drawn text at 600 dpi for a sample of isolated labels (about 845 across 10 scenarios; see the measurement audit in [benchmark/README.md](benchmark/README.md#measurement-audit)). That check found that earlier runs measured text at 72 dpi, which made every method's boxes 1 to 2 points too wide and 0.4 points too tall; with the corrected boxes no clean share fell, and adjustText's rose most (by 0.03 to 0.19). [benchmark/README.md](benchmark/README.md) gives every result, including the measurement audit and the row-order, scaling, font-size and marker-distance tests.
 
-Two caveats apply to the numbers above. First, each real-data cell is one graph, in the original row order. With every car labelled, the original order's clean share (0.59) equals the highest of 10 separate random row orders (median 0.54). Second, `gpolish`'s search measures each label with a box unlike the drawn text the benchmark scores. Its core is 0.4 font sizes tall, shorter than the text, and it is padded by 3 points on every side, so the padded box is about 9.4 points tall at 8.6-point type, taller than the 8.65-point text box. The search ranks positions by an overlap cost and does not require the padded box to be clear. A check made after the results were seen rescored its labels with both boxes: with the core box the clean shares rose or stayed at 1.00, and with the padded box they fell or stayed at 1.00. The largest fall was 0.27 (0.59 to 0.32 with every car labelled). No setting was changed ([benchmark/results/box_sensitivity.md](benchmark/results/box_sensitivity.md)).
+Read the numbers above with these limits in mind. Each real-data cell is one graph, in the original row order. With every car labelled, the original order's clean share (0.59) equals the highest of 10 separate random row orders (median 0.54). Also, `gpolish`'s search measures each label with a box unlike the drawn text the benchmark scores. Its core is 0.4 font sizes tall, shorter than the text, and it is padded by 3 points on every side, so the padded box is about 9.4 points tall at 8.6-point type, taller than the 8.65-point text box. The search ranks positions by an overlap cost and does not require the padded box to be clear. A check made after the results were seen rescored its labels with both boxes: with the core box the clean shares rose or stayed at 1.00, and with the padded box they fell or stayed at 1.00. The largest fall was 0.27 (0.59 to 0.32 with every car labelled). No setting was changed ([benchmark/results/box_sensitivity.md](benchmark/results/box_sensitivity.md)).
 
-`gpolish`'s six placement settings were chosen on separate tuning seeds, not on the scenarios reported. The test data still influenced them: the 0.6.0 starting point was set by hand while looking at test seeds 1 to 6 and three of the real-data scenarios, the tuning objective was revised once after viewing test images, and the leader-line search was added after the first benchmark run. [benchmark/README.md](benchmark/README.md#tuning) describes the process.
+`gpolish`'s placement settings were chosen on separate tuning seeds, not on the scenarios reported. The test data still influenced them: the 0.6.0 starting point was set by hand while looking at test seeds 1 to 6 and three of the real-data scenarios, the tuning objective was revised once after viewing test images, and the leader-line search was added after the first benchmark run. [benchmark/README.md](benchmark/README.md#tuning) describes the process.
 
-<img width="1000" alt="Benchmark: share of clean labels, share of clean labels near their point, and seconds per graph for seven methods in seven scenarios" src="benchmark/results/benchmark.png" />
+<img width="1000" alt="Benchmark: share of clean labels, share of clean labels near their point, and seconds per graph, by method and scenario" src="benchmark/results/benchmark.png" />
 
 ## Works with other graph commands
 
