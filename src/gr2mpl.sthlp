@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.6.0  23dec2026}{...}
+{* *! version 0.6.1  26dec2026}{...}
 {viewerjumpto "Syntax" "gr2mpl##syntax"}{...}
 {viewerjumpto "Description" "gr2mpl##description"}{...}
 {viewerjumpto "Options" "gr2mpl##options"}{...}
@@ -38,8 +38,8 @@ The data come from the graph itself. The dataset in memory can have changed sinc
 
 {pstd}
 The result is an image file (PNG, PDF, SVG or JPG, set by the {opt saving()} extension). It is not a Stata graph: it cannot be edited in the Graph Editor or combined.
-For edits that stay inside Stata, see {helpb gpolish}. {cmd:gr2mpl} carries every {cmd:gpolish} edit
-(end labels, callouts, point labels, colored legend text) into the matplotlib version.
+For edits that stay inside Stata, see {helpb gpolish}. {cmd:gr2mpl} draws every {cmd:gpolish} edit
+(end labels, callouts, point labels, colored legend text) in the matplotlib version.
 It applies the angles that Stata stores for text boxes, marker labels and x-axis tick labels,
 including angles that Stata itself cannot draw. {cmd:gpolish render} calls {cmd:gr2mpl}.
 
@@ -82,7 +82,7 @@ tick labels, end labels and titles; the axes of {cmd:by()} panels are lined up.
 
 {phang}{opt keepspec} keeps the intermediate files: the JSON spec, a CSV copy of the data behind each plot, and {cmd:render_info.txt}, a plain-text record of what was drawn. {cmd:gr2mpl} reports the folder and returns it in {cmd:r(specdir)}. Without {opt keepspec}, {cmd:gr2mpl} deletes these files when it finishes, also after an error, because the CSV files hold the graph's data.
 
-{phang}{opt specdir(dir)} says where to write the intermediate files. The default is a new folder in Stata's temporary directory. Without {opt keepspec}, {cmd:gr2mpl} deletes its own files from {it:dir} and removes {it:dir} if {cmd:gr2mpl} created it; a folder that already existed is left in place.
+{phang}{opt specdir(dir)} says where to write the intermediate files. The default is a new folder in Stata's temporary directory. Without {opt keepspec}, {cmd:gr2mpl} deletes its own files from {it:dir} and removes {it:dir} if {cmd:gr2mpl} created it; a folder that already existed is left in place. If {it:dir} holds a file with one of the names {cmd:gr2mpl} uses ({cmd:spec.json}, {cmd:notes.txt}, {cmd:serset1.csv} and the like) that {cmd:gr2mpl} did not write, {cmd:gr2mpl} stops with error 602 and changes nothing.
 
 
 {marker python}{...}
@@ -152,7 +152,7 @@ To set the interpreter once, put {cmd:global GR2MPL_PYTHON "/path/to/python"} in
 {p2col:a layer on a second x axis or a third y axis}layer skipped, with a note{p_end}
 {p2col:a second x axis, also with no layer on it, xaxis(1 2)}axis not drawn, with a note{p_end}
 {p2col:xline(), yline(), text() on those axes}skipped, with a note{p_end}
-{p2col:nested combine; by() graph inside combine}panel skipped, with a note{p_end}
+{p2col:nested combine; by() or matrix graph inside combine}panel skipped, with a note{p_end}
 {p2line}
 
 {pstd}

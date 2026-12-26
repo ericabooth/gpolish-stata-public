@@ -1,6 +1,6 @@
 # How `gpolish ptlabel` places labels
 
-This is pseudocode for the placement search in `_gpl_place()` and its helpers in `build/gpolish_template.ado` (gpolish 0.7.0). It was checked line by line against that file. All lengths are in Stata's device units; `fs` is the label size and `rad` the marker radius, both converted from points to device units, and `off` is `offset()` (default 3 points).
+This is pseudocode for the placement search in `_gpl_place()` and its helpers in `build/gpolish_template.ado` (gpolish 0.7.1). It was checked line by line against that file. All lengths are in Stata's device units; `fs` is the label size and `rad` the marker radius, both converted from points to device units, and `off` is `offset()` (default 3 points).
 
 ## Settings
 

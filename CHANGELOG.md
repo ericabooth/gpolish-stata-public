@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.1 (2026-12-26)
+
+This release contains gpolish 0.7.1 and gr2mpl 0.6.1.
+
+- `gpolish endlabel` and `gr2mpl` accept variable labels that contain a backtick.
+- `gr2mpl, specdir()` stops with error 602 when the folder holds a file, such as
+  `notes.txt`, that has one of its file names and that it did not write.
+
 ## 0.7.0 (2026-12-23)
 
 This release contains gpolish 0.7.0 and gr2mpl 0.6.0, and the placement settings

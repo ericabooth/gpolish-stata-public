@@ -1,4 +1,4 @@
-*! gr2mpl 0.6.0  23dec2026  redraw a Stata graph held in memory with matplotlib
+*! gr2mpl 0.6.1  26dec2026  redraw a Stata graph held in memory with matplotlib
 *! Walks the graph object (not the syntax), writes a JSON spec + serset CSVs,
 *! then runs gr2mpl_render.py (embedded Python if it has matplotlib, else a shell
 *! call). Writes a PNG, PDF, SVG or JPG image. Needs matplotlib 3.6 or later.
@@ -154,6 +154,7 @@ program gr2mpl, rclass
         local specdir "`tf'_g2m"
     }
     mata: st_local("predir", strofreal(direxists(st_local("specdir"))))
+    if "`predir'" == "1" _g2m_specfree `"`specdir'"'
     capture mkdir "`specdir'"
     mata: st_local("dok", strofreal(direxists(st_local("specdir"))))
     if "`dok'" != "1" {
@@ -333,6 +334,29 @@ program gr2mpl, rclass
     return local filename `"`saving'"'
 end
 
+* a folder named in specdir() may hold other files. gr2mpl writes over its own files
+* from an earlier run (spec.json starts with "family"), but stops when a file with one
+* of its names is not its own
+program _g2m_specfree
+    args specdir
+    tempname fh
+    capture file open `fh' using `"`specdir'/spec.json"', read text
+    if !_rc {
+        file read `fh' line
+        file read `fh' line
+        file close `fh'
+        if strpos(`"`line'"', `""family""') exit
+    }
+    local all : dir `"`specdir'"' files "*", respectcase
+    foreach f of local all {
+        if inlist(`"`f'"', "spec.json", "render.log", "skipped.txt", "notes.txt", "render_info.txt") ///
+            | ustrregexm(`"`f'"', "^(serset[0-9]+\.csv|render_out\.(png|pdf|svg|jpg|jpeg))$") {
+            di as err `"gr2mpl: specdir() holds a file named `f' that gr2mpl did not write; name another folder"'
+            exit 602
+        }
+    }
+end
+
 * remove the files gr2mpl wrote into the spec folder, and the folder itself when
 * gr2mpl created it (a folder that already existed is left in place)
 program _g2m_cleanup
@@ -343,7 +367,7 @@ program _g2m_cleanup
     }
     local fl : dir "`specdir'" files "serset*.csv"
     foreach f of local fl {
-        capture erase "`specdir'/`f'"
+        if ustrregexm(`"`f'"', "^serset[0-9]+\.csv$") capture erase "`specdir'/`f'"
     }
     if "`predir'" != "1" capture rmdir "`specdir'"
 end
@@ -962,7 +986,9 @@ program _g2m_plot
             local idx ``p'.`v''
             if "`idx'" != "" & "`idx'" != "." {
                 local `v'i `idx'
-                local `v'lab `"``p'.serset.sers[`idx'].label'"'
+                * a label with an unmatched backtick cannot be read; use the name instead
+                capture local `v'lab `"``p'.serset.sers[`idx'].label'"'
+                if _rc local `v'lab ``p'.serset.sers[`idx'].name'
                 local `v'fmt ``p'.serset.sers[`idx'].format'
             }
         }
@@ -1106,7 +1132,8 @@ program _g2m_bar
     local lsize ``g'.legend.plotregion1.label[1].style.size.gmval'
     file write `fh' `"  "legend": {"draw": "`ldraw'", "size": "`lsize'", "rows": "``g'.legend.style.rows.val'", "cols": "``g'.legend.style.cols.val'", "colfirst": "``g'.legend.style.col_first.setting'", "entries": ["'
     forvalues k = 1/`nk' {
-        local lab `"``g'.legend.plotregion1.label[`k'].text[1]'"'
+        local lab
+        capture local lab `"``g'.legend.plotregion1.label[`k'].text[1]'"'
         local c ``g'.barstyles[`k'].area.shadestyle.color.setting'
         local c : list retokenize c
         * graph dot: the marker style of series k, for its legend key
@@ -1177,11 +1204,12 @@ program _g2m_legend
             local mm : word `m' of `rord'
             if "`mm'" != "" local m `mm'
         }
-        local lab `"``g'.legend.plotregion1.label[`k'].text[1]'"'
+        local lab
+        capture local lab `"``g'.legend.plotregion1.label[`k'].text[1]'"'
         local lcol ``g'.legend.plotregion1.label[`k'].style.color.setting'
         if `nk' == 1 & `"`lab'"' == "" {
             * a one-key legend holds a single label object, not an array
-            local lab `"``g'.legend.plotregion1.label.text[1]'"'
+            capture local lab `"``g'.legend.plotregion1.label.text[1]'"'
             local lcol ``g'.legend.plotregion1.label.style.color.setting'
         }
         local lcol : list retokenize lcol

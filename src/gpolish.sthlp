@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.7.0  23dec2026}{...}
+{* *! version 0.7.1  26dec2026}{...}
 {viewerjumpto "Syntax" "gpolish##syntax"}{...}
 {viewerjumpto "Description" "gpolish##description"}{...}
 {viewerjumpto "Subcommands" "gpolish##subcommands"}{...}
@@ -82,14 +82,14 @@ Because it reads the drawn graph and not your command, it also works on graphs m
 that produce {helpb twoway} graphs, such as {helpb marginsplot}.
 
 {pstd}
-Use it with the scheme {cmd:pypolish} (shipped with this package), which sets the static defaults:
+Use it with the scheme {cmd:pypolish} (included in this package), which sets the static defaults:
 white background, left-aligned titles, light horizontal grid, horizontal axis labels and a restrained palette.
 {cmd:gpolish} also works with any other scheme.
 
 {pstd}
 Some effects are beyond Stata's graph renderer. {cmd:gpolish} says so when you ask for one,
-and {cmd:gpolish render} redraws the finished graph with matplotlib (see {helpb gr2mpl}), carrying every
-{cmd:gpolish} edit across. See {help gpolish##limits:Limits}.
+and {cmd:gpolish render} redraws the finished graph with matplotlib (see {helpb gr2mpl}), including every
+{cmd:gpolish} edit. See {help gpolish##limits:Limits}.
 
 
 {marker subcommands}{...}
@@ -354,7 +354,7 @@ It stops with an error when {cmd:endlabel}, {cmd:callout}, {cmd:note}, {cmd:arro
 
 {pstd}A callout on a date axis, then undo everything and start again:{p_end}
 {phang2}{cmd:. sysuse sp500, clear}{p_end}
-{phang2}{cmd:. line close date, scheme(pypolish)}{p_end}
+{phang2}{cmd:. line close date, scheme(pypolish) graphregion(margin(r+5))}{p_end}
 {phang2}{cmd:. gpolish callout "Low of 966", to(td(21sep2001) 966)}{p_end}
 {phang2}{cmd:. gpolish clear}{p_end}
 

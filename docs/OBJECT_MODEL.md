@@ -2,7 +2,7 @@
 
 `gr2mpl` redraws a Stata graph that is already in memory with matplotlib. It reads the
 graph object, not the command syntax, so it works on output from commands it knows
-nothing about (`marginsplot`, `coefplot`). Tested on StataNow 19.5 and Stata 16.1; written for
+nothing about (`marginsplot`, `coefplot`). Tested on StataNow 19.5; written for
 Stata 16+ (`version 16`).
 
     gr2mpl [, name(graph) saving(file) replace width(#) dpi(#) endlabels nolegend

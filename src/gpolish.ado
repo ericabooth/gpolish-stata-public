@@ -1,4 +1,4 @@
-*! gpolish 0.7.0  23dec2026  post-hoc polish + layout layer for Stata graphs
+*! gpolish 0.7.1  26dec2026  post-hoc polish + layout layer for Stata graphs
 *! Eric A. Booth, Sr Researcher, Texas 2036, eric.a.booth@gmail.com
 *! gpolish [style] | endlabel | callout | note | arrow | brace | bracket | ptlabel | legend | clear | render | limits | geom
 *! Requires Stata 16+. Uses undocumented graph-object members and gr_edit.
@@ -807,7 +807,8 @@ program _gpl_legtext, rclass
             if "`nl'"=="" local nl 0
             local t
             forvalues q = 1/`nl' {
-                local s `"`.`name'.legend.plotregion1.label[`k'].text[`q']'"'
+                local s
+                capture local s `"`.`name'.legend.plotregion1.label[`k'].text[`q']'"'
                 * drop the {bf:...} wrapper that gpolish legend puts on each line, so that
                 * endlabel's wrap() and nobold see the plain text
                 if substr(`"`s'"',1,4)=="{bf:" & substr(`"`s'"',-1,1)=="}" ///
@@ -942,7 +943,9 @@ program _gpl_endlabel
         local yv = ``pr'.plot`i'.yvar'
         local xv = ``pr'.plot`i'.xvar'
         local sid = ``pr'.plot`i'.serset.id'
-        local slab `"``pr'.plot`i'.serset.sers[`yv'].label'"'
+        * a label with an unmatched backtick cannot be read here; the variable label is used
+        local slab
+        capture local slab `"``pr'.plot`i'.serset.sers[`yv'].label'"'
         local sname ``pr'.plot`i'.serset.sers[`yv'].name'
         preserve
         quietly {
@@ -976,7 +979,16 @@ program _gpl_endlabel
         local ltx `"`r(text)'"'
         local lab`j'
         capture confirm variable `sname', exact
-        if !_rc local lab`j' : variable label `sname'
+        if !_rc {
+            * a backtick in the label starts a macro reference in the legend text and in every
+            * quoted use of the label, so such a label is read and escaped in Mata
+            mata: st_local("bt", strofreal(strpos(st_varlabel(st_local("sname")), char(96)) > 0))
+            if `bt' {
+                mata: st_local("lab`j'", _gpl_esc(st_varlabel(st_local("sname"))))
+                local ltx
+            }
+            else local lab`j' : variable label `sname'
+        }
         if `"`lab`j''"'=="" local lab`j' `"`slab'"'
         * the legend text has passed through global expansion, so it is compared with the label
         * expanded the same way
@@ -2404,7 +2416,7 @@ program _gpl_limits
     di as txt "  Neither draws different colours inside one line of text (colour whole labels instead)"
     di as txt "  or pie charts. Arrows added by gpolish have open heads." _n
     di as txt "  The output of gpolish is still a Stata graph (edit, combine, export to any format)."
-    di as txt "  {bf:gpolish render} carries every gpolish edit into the matplotlib version and writes a PNG, PDF, SVG or JPG file."
+    di as txt "  {bf:gpolish render} draws every gpolish edit in the matplotlib version and writes a PNG, PDF, SVG or JPG file."
 end
 
 mata:
