@@ -32,25 +32,25 @@ if not os.path.isfile("gallery/gallery.do"):
     ap.error("gallery/gallery.do not found; run the script from the repository's top folder")
 INFO = {
  "04_lines": ("Multi-series lines", "Direct end labels with a value column replace the legend. The two notes are placed automatically."),
- "05_scatter": ("Labelled scatter on a log axis", "Point labels pick the least crowded of eight positions and avoid the fit line. Legend text takes the colour of its key."),
- "06_margins": ("marginsplot", "A graph built by another command. gpolish reads the drawn graph, so the same end labels work."),
- "07_highlight": ("One series highlighted", "Context series in gray, one in colour, and only that one labelled."),
- "11_fitci": ("Scatter with fit and confidence band", "Selected points labelled; the legend becomes a coloured key above the plot."),
+ "05_scatter": ("Labelled scatter on a log axis", "Each point label goes in the least crowded of eight positions and avoids the fit line. Legend text takes the colour of its key."),
+ "06_margins": ("marginsplot", "marginsplot drew this graph. gpolish reads the drawn graph, so its end labels work here too."),
+ "07_highlight": ("One series highlighted", "One series is in colour and labelled at its end. The others are gray."),
+ "11_fitci": ("Scatter with fit and confidence band", "Selected points are labelled, and the legend is a coloured key above the plot."),
  "12_timeseries": ("Daily time series", "A callout placed by the layout step at the series minimum."),
- "13_coef": ("Coefficient plot", "Built from twoway rcap and scatter. The scheme and the title edit do the work."),
- "14_histogram": ("Histogram", "A note with a curved arrow; text position given by hand here."),
- "15_hbar": ("Ranked horizontal bars", "graph hbar is not a twoway graph: the scheme and the bold title apply, the layout commands do not. gr2mpl redraws it."),
- "16_box": ("Box plot", "Same split as the bar chart: scheme and title inside Stata, full restyle from gr2mpl."),
+ "13_coef": ("Coefficient plot", "Built from twoway rcap and scatter. Only the scheme and the title edit are applied."),
+ "14_histogram": ("Histogram", "A note with a curved arrow. The text position is set by hand in this example."),
+ "15_hbar": ("Ranked horizontal bars", "graph hbar is not a twoway graph, so the scheme and the bold title apply but the layout commands do not. gr2mpl redraws it."),
+ "16_box": ("Box plot", "As with the bar chart, the scheme and the bold title apply inside Stata, and gr2mpl restyles the whole graph."),
  "17_by": ("Small multiples with by()", "The scheme removes the shaded panel strips. gr2mpl gives bold panel titles and shared axes."),
- "18_combine": ("Combined panels", "graph combine of four graphs, each styled by the scheme; gr2mpl redraws every panel."),
- "08_overlays": ("Finding box, brace and callout", "Three overlays on one scatter: a shaded finding box, a curly brace marking a range, and a callout that finds its own place."),
+ "18_combine": ("Combined panels", "Four graphs drawn with the scheme and joined by graph combine. gr2mpl redraws every panel."),
+ "08_overlays": ("Finding box, brace and callout", "A scatter with a shaded finding box, a curly brace marking a range, and a callout placed automatically."),
  "09_cibrace": ("Group means with confidence-interval braces", "One brace names the confidence interval; another measures the gap between the two means."),
  "10_flow": ("Flow chart of sample restrictions", "Boxes and arrows on an empty plot, built from gpolish note and gpolish arrow. The counts come from the data."),
  "02_heatmap": ("Correlation heatmap", "Tiles drawn with twoway rbar, cell values as marker labels, and a legend used as the colour key."),
- "19_matrix": ("Scatterplot matrix", "graph matrix is its own graph family: the scheme and the bold title apply, and gr2mpl redraws it."),
+ "19_matrix": ("Scatterplot matrix", "graph matrix is a separate graph family. The scheme and the bold title apply, and gr2mpl redraws it."),
  "20_dendrogram": ("Cluster dendrogram", "cluster dendrogram produces a twoway graph, so the scheme and gpolish apply directly."),
  "01_avplot": ("Added-variable plot", "A regression diagnostic from avplot, with the coefficient stated in a finding box."),
- "21_statplot": ("statplot", "statplot output is a graph hbar. The scheme and title edit apply inside Stata; gr2mpl redraws it with its group labels."),
+ "21_statplot": ("statplot", "statplot output is a graph hbar. The scheme and title edit apply inside Stata, and gr2mpl redraws it with its group labels."),
  "03_coefplot": ("coefplot with shaded confidence bands", "Two regressions drawn with the community command coefplot: lines for the estimates and three nested bands for 50, 80 and 95 percent intervals, with direct labels and a finding box added by gpolish."),
  "22_heatplot": ("heatplot", "A two-way density from the community command heatplot, with its colour key."),
 }
@@ -60,14 +60,14 @@ COMMUNITY = {"coefplot": "ssc install coefplot",
              "statplot": "ssc install statplot",
              "heatplot": "ssc install heatplot, ssc install palettes and ssc install colrspace"}
 FONT = 'graph set window fontface "Open Sans"   // font used for the images; saved for later sessions'
-INTRO_MD = ("Each code block runs as it stands in a fresh Stata session, as a do-file "
-            "(paste it into the Do-file Editor: the `///` line breaks and local macros need one). "
-            "A block loads its data, runs any estimation the graph needs, draws the polished graph, "
-            "and saves the matplotlib version as `figure.png`. The examples that use the community "
-            "commands coefplot, statplot and heatplot name the `ssc install` lines they need. "
-            "The first line, `graph set window fontface`, changes a saved preference that stays in force in "
-            "later Stata sessions; type `graph set window` first to see your current font, or leave the line out "
-            "to keep it. In batch mode (`stata -b`) that line only prints a note, and Stata exports with the "
+INTRO_MD = ("Each code block runs as it stands in a fresh Stata session. Paste it into the Do-file Editor "
+            "and run it from there, because the `///` line breaks and local macros need a do-file. A "
+            "block loads its data, runs any estimation the graph needs, draws the polished graph, and "
+            "saves the matplotlib version as `figure.png`. The examples that use the community commands "
+            "coefplot, statplot and heatplot name the `ssc install` lines they need. The first line, "
+            "`graph set window fontface`, changes a saved preference that stays in force in later Stata "
+            "sessions. Type `graph set window` first to see your current font, or leave the line out to "
+            "keep it. In batch mode (`stata -b`) that line only prints a note, and Stata exports with the "
             "font set by `graph set svg fontface` instead.")
 
 
@@ -134,7 +134,7 @@ for i in range(1, len(parts), 2):
         code[m.group(1)] = block(body)
 missing = sorted(set(INFO) ^ set(code))
 assert not missing, f"gallery.do sections and INFO differ: {missing}"
-FID_TXT = "How closely the gr2mpl images place text compared with Stata's own export is measured for all twenty-two graphs in"
+FID_TXT = "compares the position of the text in the gr2mpl images with Stata's own export for all twenty-two graphs, and"
 COLS = [("a", "Stata default"), ("b", "scheme(pypolish) + gpolish"), ("c", "+ gr2mpl (matplotlib render)")]
 # ---- HTML page
 css = """
@@ -159,16 +159,16 @@ footer{color:var(--mute);font-size:13px;margin-top:30px}
 h = ['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
      "<title>gpolish gallery</title><style>" + css + "</style></head><body><main>",
      "<h1>gpolish gallery</h1>",
-     '<p class="lead">Twenty-two Stata graphs, each drawn three ways: Stata\'s default look, the same graph with <code>scheme(pypolish)</code> and <code>gpolish</code> (still a Stata graph), and that graph redrawn in matplotlib by <code>gr2mpl</code>.</p>',
+     '<p class="lead">This page shows twenty-two Stata graphs. Each row has Stata\'s default look, the same graph with <code>scheme(pypolish)</code> and <code>gpolish</code> (still a Stata graph), and that graph redrawn in matplotlib by <code>gr2mpl</code>.</p>',
      '<p class="lead"><a href="https://github.com/ericabooth/gpolish-stata-public">Repository and installation</a> · every image on this page is produced by <a href="https://github.com/ericabooth/gpolish-stata-public/blob/main/gallery/gallery.do">gallery/gallery.do</a>.</p>',
-     '<p class="lead">' + FID_TXT + ' <a href="https://github.com/ericabooth/gpolish-stata-public/blob/main/gallery/fidelity.md">gallery/fidelity.md</a> (per-item data in <a href="https://github.com/ericabooth/gpolish-stata-public/blob/main/gallery/fidelity.csv">fidelity.csv</a>).</p>',
+     '<p class="lead">' + '<a href="https://github.com/ericabooth/gpolish-stata-public/blob/main/gallery/fidelity.md">fidelity.md</a> ' + FID_TXT + ' <a href="https://github.com/ericabooth/gpolish-stata-public/blob/main/gallery/fidelity.csv">fidelity.csv</a> has the per-item data.</p>',
      '<p class="lead">' + re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(INTRO_MD)) + "</p><nav>"]
 for k in sorted(code): h.append(f'<a href="#{k}">{html.escape(INFO[k][0])}</a>')
 h.append("</nav>")
 md = ["# gpolish gallery", "",
-      "Twenty-two Stata graphs, each drawn three ways: Stata's default look, the same graph with `scheme(pypolish)` and `gpolish` (still a Stata graph), and that graph redrawn in matplotlib by `gr2mpl`.", "",
+      "This page shows twenty-two Stata graphs. Each strip has Stata's default look on the left, the same graph with `scheme(pypolish)` and `gpolish` in the middle (still a Stata graph), and that graph redrawn in matplotlib by `gr2mpl` on the right.", "",
       "The images come from [gallery.do](gallery.do); [make_sheets.py](make_sheets.py) joins the three images of each example into one strip. A browsable version is at <https://ericabooth.github.io/gpolish-stata-public/gallery/>.", "",
-      FID_TXT + " [fidelity.md](fidelity.md) (per-item data in [fidelity.csv](fidelity.csv)).", "", INTRO_MD, ""]
+      "[fidelity.md](fidelity.md) " + FID_TXT + " [fidelity.csv](fidelity.csv) has the per-item data.", "", INTRO_MD, ""]
 for k in sorted(code):
     t, blurb = INFO[k]
     h.append(f'<section id="{k}"><h2>{html.escape(t)}</h2><p>{html.escape(blurb)}</p><div class="row">')

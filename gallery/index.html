@@ -19,10 +19,10 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:6px;paddin
 footer{color:var(--mute);font-size:13px;margin-top:30px}
 </style></head><body><main>
 <h1>gpolish gallery</h1>
-<p class="lead">Twenty-two Stata graphs, each drawn three ways: Stata's default look, the same graph with <code>scheme(pypolish)</code> and <code>gpolish</code> (still a Stata graph), and that graph redrawn in matplotlib by <code>gr2mpl</code>.</p>
+<p class="lead">This page shows twenty-two Stata graphs. Each row has Stata's default look, the same graph with <code>scheme(pypolish)</code> and <code>gpolish</code> (still a Stata graph), and that graph redrawn in matplotlib by <code>gr2mpl</code>.</p>
 <p class="lead"><a href="https://github.com/ericabooth/gpolish-stata-public">Repository and installation</a> · every image on this page is produced by <a href="https://github.com/ericabooth/gpolish-stata-public/blob/main/gallery/gallery.do">gallery/gallery.do</a>.</p>
-<p class="lead">How closely the gr2mpl images place text compared with Stata's own export is measured for all twenty-two graphs in <a href="https://github.com/ericabooth/gpolish-stata-public/blob/main/gallery/fidelity.md">gallery/fidelity.md</a> (per-item data in <a href="https://github.com/ericabooth/gpolish-stata-public/blob/main/gallery/fidelity.csv">fidelity.csv</a>).</p>
-<p class="lead">Each code block runs as it stands in a fresh Stata session, as a do-file (paste it into the Do-file Editor: the <code>///</code> line breaks and local macros need one). A block loads its data, runs any estimation the graph needs, draws the polished graph, and saves the matplotlib version as <code>figure.png</code>. The examples that use the community commands coefplot, statplot and heatplot name the <code>ssc install</code> lines they need. The first line, <code>graph set window fontface</code>, changes a saved preference that stays in force in later Stata sessions; type <code>graph set window</code> first to see your current font, or leave the line out to keep it. In batch mode (<code>stata -b</code>) that line only prints a note, and Stata exports with the font set by <code>graph set svg fontface</code> instead.</p><nav>
+<p class="lead"><a href="https://github.com/ericabooth/gpolish-stata-public/blob/main/gallery/fidelity.md">fidelity.md</a> compares the position of the text in the gr2mpl images with Stata's own export for all twenty-two graphs, and <a href="https://github.com/ericabooth/gpolish-stata-public/blob/main/gallery/fidelity.csv">fidelity.csv</a> has the per-item data.</p>
+<p class="lead">Each code block runs as it stands in a fresh Stata session. Paste it into the Do-file Editor and run it from there, because the <code>///</code> line breaks and local macros need a do-file. A block loads its data, runs any estimation the graph needs, draws the polished graph, and saves the matplotlib version as <code>figure.png</code>. The examples that use the community commands coefplot, statplot and heatplot name the <code>ssc install</code> lines they need. The first line, <code>graph set window fontface</code>, changes a saved preference that stays in force in later Stata sessions. Type <code>graph set window</code> first to see your current font, or leave the line out to keep it. In batch mode (<code>stata -b</code>) that line only prints a note, and Stata exports with the font set by <code>graph set svg fontface</code> instead.</p><nav>
 <a href="#01_avplot">Added-variable plot</a>
 <a href="#02_heatmap">Correlation heatmap</a>
 <a href="#03_coefplot">coefplot with shaded confidence bands</a>
@@ -153,7 +153,7 @@ gpolish endlabel, values dots
 gpolish callout &quot;1918 influenza&quot; &quot;pandemic&quot;, to(1918.6 30.6)
 gpolish callout &quot;By 1999 the gap among&quot; &quot;women was 5 years&quot;, to(1997.3 77.2)
 gr2mpl, saving(figure.png) replace</pre></details></section>
-<section id="05_scatter"><h2>Labelled scatter on a log axis</h2><p>Point labels pick the least crowded of eight positions and avoid the fit line. Legend text takes the colour of its key.</p><div class="row">
+<section id="05_scatter"><h2>Labelled scatter on a log axis</h2><p>Each point label goes in the least crowded of eight positions and avoids the fit line. Legend text takes the colour of its key.</p><div class="row">
 <figure><figcaption>Stata default</figcaption><a href="img/05_scatter_a.png"><img loading="lazy" src="img/05_scatter_a.png" alt="Labelled scatter on a log axis: Stata default"></a></figure>
 <figure><figcaption>scheme(pypolish) + gpolish</figcaption><a href="img/05_scatter_b.png"><img loading="lazy" src="img/05_scatter_b.png" alt="Labelled scatter on a log axis: scheme(pypolish) + gpolish"></a></figure>
 <figure><figcaption>+ gr2mpl (matplotlib render)</figcaption><a href="img/05_scatter_c.png"><img loading="lazy" src="img/05_scatter_c.png" alt="Labelled scatter on a log axis: + gr2mpl (matplotlib render)"></a></figure>
@@ -182,7 +182,7 @@ gpolish ptlabel country if inlist(country, &quot;Haiti&quot;, &quot;United State
     | inlist(country, &quot;Armenia&quot;, &quot;Brazil&quot;, &quot;Kazakhstan&quot;, &quot;Canada&quot;, &quot;Guatemala&quot;, &quot;Denmark&quot;), x(gnppc) y(lexp)
 gpolish callout &quot;Log-linear fit&quot;, to(9000 74.6) color(&quot;107 107 107&quot;) size(8.6) noarrow
 gr2mpl, saving(figure.png) replace</pre></details></section>
-<section id="06_margins"><h2>marginsplot</h2><p>A graph built by another command. gpolish reads the drawn graph, so the same end labels work.</p><div class="row">
+<section id="06_margins"><h2>marginsplot</h2><p>marginsplot drew this graph. gpolish reads the drawn graph, so its end labels work here too.</p><div class="row">
 <figure><figcaption>Stata default</figcaption><a href="img/06_margins_a.png"><img loading="lazy" src="img/06_margins_a.png" alt="marginsplot: Stata default"></a></figure>
 <figure><figcaption>scheme(pypolish) + gpolish</figcaption><a href="img/06_margins_b.png"><img loading="lazy" src="img/06_margins_b.png" alt="marginsplot: scheme(pypolish) + gpolish"></a></figure>
 <figure><figcaption>+ gr2mpl (matplotlib render)</figcaption><a href="img/06_margins_c.png"><img loading="lazy" src="img/06_margins_c.png" alt="marginsplot: + gr2mpl (matplotlib render)"></a></figure>
@@ -198,7 +198,7 @@ marginsplot, scheme(pypolish) recast(line) recastci(rarea) ciopts(color(%18) lwi
 gpolish
 gpolish endlabel, values format(%4.2f) dots labels(&quot;Not a college graduate&quot; &quot;College graduate&quot;) wrap(16)
 gr2mpl, saving(figure.png) replace</pre></details></section>
-<section id="07_highlight"><h2>One series highlighted</h2><p>Context series in gray, one in colour, and only that one labelled.</p><div class="row">
+<section id="07_highlight"><h2>One series highlighted</h2><p>One series is in colour and labelled at its end. The others are gray.</p><div class="row">
 <figure><figcaption>Stata default</figcaption><a href="img/07_highlight_a.png"><img loading="lazy" src="img/07_highlight_a.png" alt="One series highlighted: Stata default"></a></figure>
 <figure><figcaption>scheme(pypolish) + gpolish</figcaption><a href="img/07_highlight_b.png"><img loading="lazy" src="img/07_highlight_b.png" alt="One series highlighted: scheme(pypolish) + gpolish"></a></figure>
 <figure><figcaption>+ gr2mpl (matplotlib render)</figcaption><a href="img/07_highlight_c.png"><img loading="lazy" src="img/07_highlight_c.png" alt="One series highlighted: + gr2mpl (matplotlib render)"></a></figure>
@@ -215,7 +215,7 @@ line le_wmale le_wfemale le_bmale le_male le_female le le_bfemale year if year&g
 gpolish
 gpolish endlabel, plots(7) values dots
 gr2mpl, saving(figure.png) replace</pre></details></section>
-<section id="08_overlays"><h2>Finding box, brace and callout</h2><p>Three overlays on one scatter: a shaded finding box, a curly brace marking a range, and a callout that finds its own place.</p><div class="row">
+<section id="08_overlays"><h2>Finding box, brace and callout</h2><p>A scatter with a shaded finding box, a curly brace marking a range, and a callout placed automatically.</p><div class="row">
 <figure><figcaption>Stata default</figcaption><a href="img/08_overlays_a.png"><img loading="lazy" src="img/08_overlays_a.png" alt="Finding box, brace and callout: Stata default"></a></figure>
 <figure><figcaption>scheme(pypolish) + gpolish</figcaption><a href="img/08_overlays_b.png"><img loading="lazy" src="img/08_overlays_b.png" alt="Finding box, brace and callout: scheme(pypolish) + gpolish"></a></figure>
 <figure><figcaption>+ gr2mpl (matplotlib render)</figcaption><a href="img/08_overlays_c.png"><img loading="lazy" src="img/08_overlays_c.png" alt="Finding box, brace and callout: + gr2mpl (matplotlib render)"></a></figure>
@@ -306,7 +306,7 @@ gpolish arrow, from(35 77) to(64.5 77) headsize(3.5)
 gpolish arrow, from(35 51) to(63 51) headsize(3.5)
 gpolish arrow, from(35 25) to(65.5 25) headsize(3.5)
 gr2mpl, saving(figure.png) replace</pre></details></section>
-<section id="11_fitci"><h2>Scatter with fit and confidence band</h2><p>Selected points labelled; the legend becomes a coloured key above the plot.</p><div class="row">
+<section id="11_fitci"><h2>Scatter with fit and confidence band</h2><p>Selected points are labelled, and the legend is a coloured key above the plot.</p><div class="row">
 <figure><figcaption>Stata default</figcaption><a href="img/11_fitci_a.png"><img loading="lazy" src="img/11_fitci_a.png" alt="Scatter with fit and confidence band: Stata default"></a></figure>
 <figure><figcaption>scheme(pypolish) + gpolish</figcaption><a href="img/11_fitci_b.png"><img loading="lazy" src="img/11_fitci_b.png" alt="Scatter with fit and confidence band: scheme(pypolish) + gpolish"></a></figure>
 <figure><figcaption>+ gr2mpl (matplotlib render)</figcaption><a href="img/11_fitci_c.png"><img loading="lazy" src="img/11_fitci_c.png" alt="Scatter with fit and confidence band: + gr2mpl (matplotlib render)"></a></figure>
@@ -342,7 +342,7 @@ line close date, scheme(pypolish) legend(off) xsize(7) ysize(4.6) lcolor(&quot;1
 gpolish
 gpolish callout &quot;Low of `=strtrim(&quot;`: display %4.0f `lo&#x27;&#x27;&quot;)&#x27;&quot; &quot;on `: display %tdMonth_dd `dlo&#x27;&#x27;&quot;, to(`dlo&#x27; `lo&#x27;)
 gr2mpl, saving(figure.png) replace</pre></details></section>
-<section id="13_coef"><h2>Coefficient plot</h2><p>Built from twoway rcap and scatter. The scheme and the title edit do the work.</p><div class="row">
+<section id="13_coef"><h2>Coefficient plot</h2><p>Built from twoway rcap and scatter. Only the scheme and the title edit are applied.</p><div class="row">
 <figure><figcaption>Stata default</figcaption><a href="img/13_coef_a.png"><img loading="lazy" src="img/13_coef_a.png" alt="Coefficient plot: Stata default"></a></figure>
 <figure><figcaption>scheme(pypolish) + gpolish</figcaption><a href="img/13_coef_b.png"><img loading="lazy" src="img/13_coef_b.png" alt="Coefficient plot: scheme(pypolish) + gpolish"></a></figure>
 <figure><figcaption>+ gr2mpl (matplotlib render)</figcaption><a href="img/13_coef_c.png"><img loading="lazy" src="img/13_coef_c.png" alt="Coefficient plot: + gr2mpl (matplotlib render)"></a></figure>
@@ -380,7 +380,7 @@ twoway (rcap lo hi k, horizontal lcolor(&quot;11 93 122&quot;) lwidth(medthick) 
     note(&quot;Source: NLSW 1988 extract. Linear regression of hourly wage; N = 1,868.&quot;, size(8pt)) xtitle(&quot;&quot;) ytitle(&quot;&quot;)
 gpolish
 gr2mpl, saving(figure.png) replace</pre></details></section>
-<section id="14_histogram"><h2>Histogram</h2><p>A note with a curved arrow; text position given by hand here.</p><div class="row">
+<section id="14_histogram"><h2>Histogram</h2><p>A note with a curved arrow. The text position is set by hand in this example.</p><div class="row">
 <figure><figcaption>Stata default</figcaption><a href="img/14_histogram_a.png"><img loading="lazy" src="img/14_histogram_a.png" alt="Histogram: Stata default"></a></figure>
 <figure><figcaption>scheme(pypolish) + gpolish</figcaption><a href="img/14_histogram_b.png"><img loading="lazy" src="img/14_histogram_b.png" alt="Histogram: scheme(pypolish) + gpolish"></a></figure>
 <figure><figcaption>+ gr2mpl (matplotlib render)</figcaption><a href="img/14_histogram_c.png"><img loading="lazy" src="img/14_histogram_c.png" alt="Histogram: + gr2mpl (matplotlib render)"></a></figure>
@@ -395,7 +395,7 @@ histogram wage, scheme(pypolish) width(1) start(0) frequency xsize(7) ysize(4.6)
 gpolish
 gpolish callout &quot;Median wage:&quot; &quot;`: display %4.2f `med&#x27;&#x27; dollars&quot;, at(12 285) to(`med&#x27; 318) curve(0.2)
 gr2mpl, saving(figure.png) replace</pre></details></section>
-<section id="15_hbar"><h2>Ranked horizontal bars</h2><p>graph hbar is not a twoway graph: the scheme and the bold title apply, the layout commands do not. gr2mpl redraws it.</p><div class="row">
+<section id="15_hbar"><h2>Ranked horizontal bars</h2><p>graph hbar is not a twoway graph, so the scheme and the bold title apply but the layout commands do not. gr2mpl redraws it.</p><div class="row">
 <figure><figcaption>Stata default</figcaption><a href="img/15_hbar_a.png"><img loading="lazy" src="img/15_hbar_a.png" alt="Ranked horizontal bars: Stata default"></a></figure>
 <figure><figcaption>scheme(pypolish) + gpolish</figcaption><a href="img/15_hbar_b.png"><img loading="lazy" src="img/15_hbar_b.png" alt="Ranked horizontal bars: scheme(pypolish) + gpolish"></a></figure>
 <figure><figcaption>+ gr2mpl (matplotlib render)</figcaption><a href="img/15_hbar_c.png"><img loading="lazy" src="img/15_hbar_c.png" alt="Ranked horizontal bars: + gr2mpl (matplotlib render)"></a></figure>
@@ -408,7 +408,7 @@ graph hbar (mean) wage, over(industry, sort(1) descending label(labsize(9pt))) s
     note(&quot;Source: NLSW 1988 extract.&quot;, size(8pt)) ytitle(&quot;&quot;) ylabel(, labsize(9pt))
 gpolish
 gr2mpl, saving(figure.png) replace</pre></details></section>
-<section id="16_box"><h2>Box plot</h2><p>Same split as the bar chart: scheme and title inside Stata, full restyle from gr2mpl.</p><div class="row">
+<section id="16_box"><h2>Box plot</h2><p>As with the bar chart, the scheme and the bold title apply inside Stata, and gr2mpl restyles the whole graph.</p><div class="row">
 <figure><figcaption>Stata default</figcaption><a href="img/16_box_a.png"><img loading="lazy" src="img/16_box_a.png" alt="Box plot: Stata default"></a></figure>
 <figure><figcaption>scheme(pypolish) + gpolish</figcaption><a href="img/16_box_b.png"><img loading="lazy" src="img/16_box_b.png" alt="Box plot: scheme(pypolish) + gpolish"></a></figure>
 <figure><figcaption>+ gr2mpl (matplotlib render)</figcaption><a href="img/16_box_c.png"><img loading="lazy" src="img/16_box_c.png" alt="Box plot: + gr2mpl (matplotlib render)"></a></figure>
@@ -434,7 +434,7 @@ line wage age, scheme(pypolish) lcolor(&quot;11 93 122&quot;) xtitle(&quot;Age&q
        note(&quot;Source: NLSW 1988 extract.&quot;, size(8pt))) xsize(7) ysize(4.6)
 gpolish
 gr2mpl, saving(figure.png) replace</pre></details></section>
-<section id="18_combine"><h2>Combined panels</h2><p>graph combine of four graphs, each styled by the scheme; gr2mpl redraws every panel.</p><div class="row">
+<section id="18_combine"><h2>Combined panels</h2><p>Four graphs drawn with the scheme and joined by graph combine. gr2mpl redraws every panel.</p><div class="row">
 <figure><figcaption>Stata default</figcaption><a href="img/18_combine_a.png"><img loading="lazy" src="img/18_combine_a.png" alt="Combined panels: Stata default"></a></figure>
 <figure><figcaption>scheme(pypolish) + gpolish</figcaption><a href="img/18_combine_b.png"><img loading="lazy" src="img/18_combine_b.png" alt="Combined panels: scheme(pypolish) + gpolish"></a></figure>
 <figure><figcaption>+ gr2mpl (matplotlib render)</figcaption><a href="img/18_combine_c.png"><img loading="lazy" src="img/18_combine_c.png" alt="Combined panels: + gr2mpl (matplotlib render)"></a></figure>
@@ -449,7 +449,7 @@ line mpg weight if foreign, sort || line mpg weight if !foreign, sort `o&#x27; t
 graph combine c1 c2 c3 c4, scheme(pypolish) xsize(7) ysize(4.6) title(&quot;Four views of the 1978 automobile data&quot;, size(13.5pt)) note(&quot;Source: Stata auto dataset.&quot;, size(8pt))
 gpolish
 gr2mpl, saving(figure.png) replace</pre></details></section>
-<section id="19_matrix"><h2>Scatterplot matrix</h2><p>graph matrix is its own graph family: the scheme and the bold title apply, and gr2mpl redraws it.</p><div class="row">
+<section id="19_matrix"><h2>Scatterplot matrix</h2><p>graph matrix is a separate graph family. The scheme and the bold title apply, and gr2mpl redraws it.</p><div class="row">
 <figure><figcaption>Stata default</figcaption><a href="img/19_matrix_a.png"><img loading="lazy" src="img/19_matrix_a.png" alt="Scatterplot matrix: Stata default"></a></figure>
 <figure><figcaption>scheme(pypolish) + gpolish</figcaption><a href="img/19_matrix_b.png"><img loading="lazy" src="img/19_matrix_b.png" alt="Scatterplot matrix: scheme(pypolish) + gpolish"></a></figure>
 <figure><figcaption>+ gr2mpl (matplotlib render)</figcaption><a href="img/19_matrix_c.png"><img loading="lazy" src="img/19_matrix_c.png" alt="Scatterplot matrix: + gr2mpl (matplotlib render)"></a></figure>
@@ -479,7 +479,7 @@ cluster dendrogram w, labels(make) horizontal scheme(pypolish) xsize(7) ysize(4.
     note(&quot;Source: Stata auto dataset, 22 foreign cars.&quot;, size(8pt))
 gpolish
 gr2mpl, saving(figure.png) replace</pre></details></section>
-<section id="21_statplot"><h2>statplot</h2><p>statplot output is a graph hbar. The scheme and title edit apply inside Stata; gr2mpl redraws it with its group labels.</p><div class="row">
+<section id="21_statplot"><h2>statplot</h2><p>statplot output is a graph hbar. The scheme and title edit apply inside Stata, and gr2mpl redraws it with its group labels.</p><div class="row">
 <figure><figcaption>Stata default</figcaption><a href="img/21_statplot_a.png"><img loading="lazy" src="img/21_statplot_a.png" alt="statplot: Stata default"></a></figure>
 <figure><figcaption>scheme(pypolish) + gpolish</figcaption><a href="img/21_statplot_b.png"><img loading="lazy" src="img/21_statplot_b.png" alt="statplot: scheme(pypolish) + gpolish"></a></figure>
 <figure><figcaption>+ gr2mpl (matplotlib render)</figcaption><a href="img/21_statplot_c.png"><img loading="lazy" src="img/21_statplot_c.png" alt="statplot: + gr2mpl (matplotlib render)"></a></figure>

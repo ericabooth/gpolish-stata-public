@@ -1,12 +1,12 @@
 # gpolish gallery
 
-Twenty-two Stata graphs, each drawn three ways: Stata's default look, the same graph with `scheme(pypolish)` and `gpolish` (still a Stata graph), and that graph redrawn in matplotlib by `gr2mpl`.
+This page shows twenty-two Stata graphs. Each strip has Stata's default look on the left, the same graph with `scheme(pypolish)` and `gpolish` in the middle (still a Stata graph), and that graph redrawn in matplotlib by `gr2mpl` on the right.
 
 The images come from [gallery.do](gallery.do); [make_sheets.py](make_sheets.py) joins the three images of each example into one strip. A browsable version is at <https://ericabooth.github.io/gpolish-stata-public/gallery/>.
 
-How closely the gr2mpl images place text compared with Stata's own export is measured for all twenty-two graphs in [fidelity.md](fidelity.md) (per-item data in [fidelity.csv](fidelity.csv)).
+[fidelity.md](fidelity.md) compares the position of the text in the gr2mpl images with Stata's own export for all twenty-two graphs, and [fidelity.csv](fidelity.csv) has the per-item data.
 
-Each code block runs as it stands in a fresh Stata session, as a do-file (paste it into the Do-file Editor: the `///` line breaks and local macros need one). A block loads its data, runs any estimation the graph needs, draws the polished graph, and saves the matplotlib version as `figure.png`. The examples that use the community commands coefplot, statplot and heatplot name the `ssc install` lines they need. The first line, `graph set window fontface`, changes a saved preference that stays in force in later Stata sessions; type `graph set window` first to see your current font, or leave the line out to keep it. In batch mode (`stata -b`) that line only prints a note, and Stata exports with the font set by `graph set svg fontface` instead.
+Each code block runs as it stands in a fresh Stata session. Paste it into the Do-file Editor and run it from there, because the `///` line breaks and local macros need a do-file. A block loads its data, runs any estimation the graph needs, draws the polished graph, and saves the matplotlib version as `figure.png`. The examples that use the community commands coefplot, statplot and heatplot name the `ssc install` lines they need. The first line, `graph set window fontface`, changes a saved preference that stays in force in later Stata sessions. Type `graph set window` first to see your current font, or leave the line out to keep it. In batch mode (`stata -b`) that line only prints a note, and Stata exports with the font set by `graph set svg fontface` instead.
 
 ## Added-variable plot
 
@@ -153,7 +153,7 @@ gr2mpl, saving(figure.png) replace
 
 ## Labelled scatter on a log axis
 
-Point labels pick the least crowded of eight positions and avoid the fit line. Legend text takes the colour of its key.
+Each point label goes in the least crowded of eight positions and avoids the fit line. Legend text takes the colour of its key.
 
 ![Labelled scatter on a log axis](sheets/05_scatter.png)
 
@@ -191,7 +191,7 @@ gr2mpl, saving(figure.png) replace
 
 ## marginsplot
 
-A graph built by another command. gpolish reads the drawn graph, so the same end labels work.
+marginsplot drew this graph. gpolish reads the drawn graph, so its end labels work here too.
 
 ![marginsplot](sheets/06_margins.png)
 
@@ -216,7 +216,7 @@ gr2mpl, saving(figure.png) replace
 
 ## One series highlighted
 
-Context series in gray, one in colour, and only that one labelled.
+One series is in colour and labelled at its end. The others are gray.
 
 ![One series highlighted](sheets/07_highlight.png)
 
@@ -242,7 +242,7 @@ gr2mpl, saving(figure.png) replace
 
 ## Finding box, brace and callout
 
-Three overlays on one scatter: a shaded finding box, a curly brace marking a range, and a callout that finds its own place.
+A scatter with a shaded finding box, a curly brace marking a range, and a callout placed automatically.
 
 ![Finding box, brace and callout](sheets/08_overlays.png)
 
@@ -360,7 +360,7 @@ gr2mpl, saving(figure.png) replace
 
 ## Scatter with fit and confidence band
 
-Selected points labelled; the legend becomes a coloured key above the plot.
+Selected points are labelled, and the legend is a coloured key above the plot.
 
 ![Scatter with fit and confidence band](sheets/11_fitci.png)
 
@@ -414,7 +414,7 @@ gr2mpl, saving(figure.png) replace
 
 ## Coefficient plot
 
-Built from twoway rcap and scatter. The scheme and the title edit do the work.
+Built from twoway rcap and scatter. Only the scheme and the title edit are applied.
 
 ![Coefficient plot](sheets/13_coef.png)
 
@@ -461,7 +461,7 @@ gr2mpl, saving(figure.png) replace
 
 ## Histogram
 
-A note with a curved arrow; text position given by hand here.
+A note with a curved arrow. The text position is set by hand in this example.
 
 ![Histogram](sheets/14_histogram.png)
 
@@ -485,7 +485,7 @@ gr2mpl, saving(figure.png) replace
 
 ## Ranked horizontal bars
 
-graph hbar is not a twoway graph: the scheme and the bold title apply, the layout commands do not. gr2mpl redraws it.
+graph hbar is not a twoway graph, so the scheme and the bold title apply but the layout commands do not. gr2mpl redraws it.
 
 ![Ranked horizontal bars](sheets/15_hbar.png)
 
@@ -507,7 +507,7 @@ gr2mpl, saving(figure.png) replace
 
 ## Box plot
 
-Same split as the bar chart: scheme and title inside Stata, full restyle from gr2mpl.
+As with the bar chart, the scheme and the bold title apply inside Stata, and gr2mpl restyles the whole graph.
 
 ![Box plot](sheets/16_box.png)
 
@@ -551,7 +551,7 @@ gr2mpl, saving(figure.png) replace
 
 ## Combined panels
 
-graph combine of four graphs, each styled by the scheme; gr2mpl redraws every panel.
+Four graphs drawn with the scheme and joined by graph combine. gr2mpl redraws every panel.
 
 ![Combined panels](sheets/18_combine.png)
 
@@ -575,7 +575,7 @@ gr2mpl, saving(figure.png) replace
 
 ## Scatterplot matrix
 
-graph matrix is its own graph family: the scheme and the bold title apply, and gr2mpl redraws it.
+graph matrix is a separate graph family. The scheme and the bold title apply, and gr2mpl redraws it.
 
 ![Scatterplot matrix](sheets/19_matrix.png)
 
@@ -623,7 +623,7 @@ gr2mpl, saving(figure.png) replace
 
 ## statplot
 
-statplot output is a graph hbar. The scheme and title edit apply inside Stata; gr2mpl redraws it with its group labels.
+statplot output is a graph hbar. The scheme and title edit apply inside Stata, and gr2mpl redraws it with its group labels.
 
 ![statplot](sheets/21_statplot.png)
 
